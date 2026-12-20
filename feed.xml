@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Frontier Signal</title>
+    <link>https://tsabin10.github.io/frontier-signal-podcast/</link>
+    <language>en-us</language>
+    <copyright>© 2026 Frontier Signal</copyright>
+    <description>Welcome to Frontier Signal—your daily deep dive into artificial intelligence across technology, medicine, biology, and physics. Hosted by Elena and Marcus, every 30-60-minute episode unpacks the most consequential breakthroughs from the past 24-48 hours through a first-principles, moonshot lens—without the hype. Every study, model release, clinical trial, and hardware claim is fact-checked against primary sources including Nature, Science, Cell, Physical Review Letters, arXiv, bioRxiv, and official lab releases, clearly distinguishing peer-reviewed results from preprints and open bottlenecks.</description>
+    <atom:link href="https://tsabin10.github.io/frontier-signal-podcast/feed.xml" rel="self" type="application/rss+xml"/>
+    <pubDate>Sun, 20 Dec 2026 07:55:00 -0800</pubDate>
+    <lastBuildDate>Sun, 20 Dec 2026 19:58:16 +0000</lastBuildDate>
+    <generator>Frontier Signal Drive-to-RSS Publisher</generator>
+    <itunes:type>episodic</itunes:type>
+    <itunes:author>Elena &amp; Marcus</itunes:author>
+    <itunes:subtitle>Daily fact-checked deep dives into AI across technology, medicine, biology, and physics</itunes:subtitle>
+    <itunes:summary>Welcome to Frontier Signal—your daily deep dive into artificial intelligence across technology, medicine, biology, and physics. Hosted by Elena and Marcus, every 30-60-minute episode unpacks the most consequential breakthroughs from the past 24-48 hours through a first-principles, moonshot lens—without the hype. Every study, model release, clinical trial, and hardware claim is fact-checked against primary sources including Nature, Science, Cell, Physical Review Letters, arXiv, bioRxiv, and official lab releases, clearly distinguishing peer-reviewed results from preprints and open bottlenecks.</itunes:summary>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:owner>
+      <itunes:name>Elena &amp; Marcus</itunes:name>
+      <itunes:email>tsabin10@gmail.com</itunes:email>
+    </itunes:owner>
+    <itunes:image href="https://tsabin10.github.io/frontier-signal-podcast/assets/Frontier_Signal_Thumbnail.jpg"/>
+    <image>
+      <url>https://tsabin10.github.io/frontier-signal-podcast/assets/Frontier_Signal_Thumbnail.jpg</url>
+      <title>Frontier Signal</title>
+      <link>https://tsabin10.github.io/frontier-signal-podcast/</link>
+    </image>
+    <itunes:category text="Science">
+      <itunes:category text="Natural Sciences"/>
+    </itunes:category>
+    <item>
+      <title>The Slowdown Alarm, Virtual Tissues, and Light-Speed AI (Dec 20, 2026)</title>
+      <itunes:title>The Slowdown Alarm, Virtual Tissues, and Light-Speed AI (Dec 20, 2026)</itunes:title>
+      <link>https://tsabin10.github.io/frontier-signal-podcast/#episode-2</link>
+      <guid isPermaLink="false">frontier-signal:episode:2:2026-12-20</guid>
+      <pubDate>Sun, 20 Dec 2026 07:55:00 -0800</pubDate>
+      <description>Today on Frontier Signal (39m 04s): Google DeepMind interpretability lead Neel Nanda resigns and joins METR alongside Anthropic's Dec 18 Frontier Safety Roadmap update; Microsoft moves its post-quantum cryptography deadline up two years to end of 2027 due to AI math advances; Broadcom custom XPUs vs. NVIDIA Vera Rubin and Epoch AI's Dec 20 mega-cluster rankings; FDA's Operation TrialBlazer 40-year clinical trial overhaul; a Dec 18 randomized clinical AI guideline trial showing a 95% vs. 69% full-case prompting cliff (preprint); Broad Institute's 4M-GPU-hour SCOUT virtual tissues consortium; UBC's AEGIS de novo pan-coronavirus vaccine scaffolds (preprint); DOE/AMD's Lux supercomputer at Oak Ridge and 1,000x Photonic Flow Matching (preprint); plus APS gatemon qubit loss limits and the Dec 17–18 model wave.
+
+Chapters:
+00:00 — Neel Nanda's DeepMind Exit &amp; Anthropic's Safety Roadmap
+05:19 — Microsoft's Accelerated PQC Deadline &amp; Mega-Cluster Silicon
+10:32 — FDA Operation TrialBlazer 40-Year Clinical Trial Overhaul
+15:26 — Clinical AI Guideline Trial: The 95% vs. 69% Prompting Cliff
+20:13 — Broad Institute's SCOUT 'Virtual Tissues' Consortium
+24:54 — UBC's AEGIS De Novo Pan-Coronavirus Vaccine Scaffolds
+29:22 — DOE/AMD Lux Supercomputer &amp; 1,000x Photonic Flow Matching
+34:32 — Rapid-Fire Verified Roundup &amp; Moonshot Closing Synthesis</description>
+      <content:encoded><![CDATA[<p>Today on Frontier Signal (39m 04s): Google DeepMind interpretability lead Neel Nanda resigns and joins METR alongside Anthropic&#x27;s Dec 18 Frontier Safety Roadmap update; Microsoft moves its post-quantum cryptography deadline up two years to end of 2027 due to AI math advances; Broadcom custom XPUs vs. NVIDIA Vera Rubin and Epoch AI&#x27;s Dec 20 mega-cluster rankings; FDA&#x27;s Operation TrialBlazer 40-year clinical trial overhaul; a Dec 18 randomized clinical AI guideline trial showing a 95% vs. 69% full-case prompting cliff (preprint); Broad Institute&#x27;s 4M-GPU-hour SCOUT virtual tissues consortium; UBC&#x27;s AEGIS de novo pan-coronavirus vaccine scaffolds (preprint); DOE/AMD&#x27;s Lux supercomputer at Oak Ridge and 1,000x Photonic Flow Matching (preprint); plus APS gatemon qubit loss limits and the Dec 17–18 model wave.</p>
+<p>Chapters:<br/>00:00 — Neel Nanda&#x27;s DeepMind Exit &amp; Anthropic&#x27;s Safety Roadmap<br/>05:19 — Microsoft&#x27;s Accelerated PQC Deadline &amp; Mega-Cluster Silicon<br/>10:32 — FDA Operation TrialBlazer 40-Year Clinical Trial Overhaul<br/>15:26 — Clinical AI Guideline Trial: The 95% vs. 69% Prompting Cliff<br/>20:13 — Broad Institute&#x27;s SCOUT &#x27;Virtual Tissues&#x27; Consortium<br/>24:54 — UBC&#x27;s AEGIS De Novo Pan-Coronavirus Vaccine Scaffolds<br/>29:22 — DOE/AMD Lux Supercomputer &amp; 1,000x Photonic Flow Matching<br/>34:32 — Rapid-Fire Verified Roundup &amp; Moonshot Closing Synthesis</p>]]></content:encoded>
+      <enclosure url="https://tsabin10.github.io/frontier-signal-podcast/audio/Frontier_Signal_2026-12-20.mp3" length="4688287" type="audio/mpeg"/>
+      <itunes:author>Elena &amp; Marcus</itunes:author>
+      <itunes:summary>Today on Frontier Signal (39m 04s): Google DeepMind interpretability lead Neel Nanda resigns and joins METR alongside Anthropic's Dec 18 Frontier Safety Roadmap update; Microsoft moves its post-quantum cryptography deadline up two years to end of 2027 due to AI math advances; Broadcom custom XPUs vs. NVIDIA Vera Rubin and Epoch AI's Dec 20 mega-cluster rankings; FDA's Operation TrialBlazer 40-year clinical trial overhaul; a Dec 18 randomized clinical AI guideline trial showing a 95% vs. 69% full-case prompting cliff (preprint); Broad Institute's 4M-GPU-hour SCOUT virtual tissues consortium; UBC's AEGIS de novo pan-coronavirus vaccine scaffolds (preprint); DOE/AMD's Lux supercomputer at Oak Ridge and 1,000x Photonic Flow Matching (preprint); plus APS gatemon qubit loss limits and the Dec 17–18 model wave.
+
+Chapters:
+00:00 — Neel Nanda's DeepMind Exit &amp; Anthropic's Safety Roadmap
+05:19 — Microsoft's Accelerated PQC Deadline &amp; Mega-Cluster Silicon
+10:32 — FDA Operation TrialBlazer 40-Year Clinical Trial Overhaul
+15:26 — Clinical AI Guideline Trial: The 95% vs. 69% Prompting Cliff
+20:13 — Broad Institute's SCOUT 'Virtual Tissues' Consortium
+24:54 — UBC's AEGIS De Novo Pan-Coronavirus Vaccine Scaffolds
+29:22 — DOE/AMD Lux Supercomputer &amp; 1,000x Photonic Flow Matching
+34:32 — Rapid-Fire Verified Roundup &amp; Moonshot Closing Synthesis</itunes:summary>
+      <itunes:duration>2344</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:image href="https://tsabin10.github.io/frontier-signal-podcast/assets/Frontier_Signal_Thumbnail.jpg"/>
+      <itunes:episode>2</itunes:episode>
+    </item>
+    <item>
+      <title>Agentic Science, Superconductor AI, and the Governance Reckoning (Dec 19, 2026)</title>
+      <itunes:title>Agentic Science, Superconductor AI, and the Governance Reckoning (Dec 19, 2026)</itunes:title>
+      <link>https://tsabin10.github.io/frontier-signal-podcast/#episode-1</link>
+      <guid isPermaLink="false">frontier-signal:episode:1:2026-12-19</guid>
+      <pubDate>Sat, 19 Dec 2026 07:30:00 -0800</pubDate>
+      <description>Today on Frontier Signal (40m 16s): Google Gemini Helium &amp; Mistral 5 with NVIDIA, the 4-state federal AI safety lawsuit &amp; House Democrats' AI Bill of Rights, the €2.3M REVIVE 3D human liver drug-rescue consortium &amp; Dec 2026 FDA AI clearances, SCARdock 2.0 covalent leukemia inhibitors (preprint) &amp; AbbVie–Latent Labs, Anthropic's $100M Claude Conjectures biology grants, RAGNO cell knowledge agent swarms (preprint), Physical Review Letters AI superconductor screening, Oxford's SpecDeck NMR agent, and U.S. Army ARL's analog ECRAM AI chip on the cover of Device.</description>
+      <content:encoded><![CDATA[<p>Today on Frontier Signal (40m 16s): Google Gemini Helium &amp; Mistral 5 with NVIDIA, the 4-state federal AI safety lawsuit &amp; House Democrats&#x27; AI Bill of Rights, the €2.3M REVIVE 3D human liver drug-rescue consortium &amp; Dec 2026 FDA AI clearances, SCARdock 2.0 covalent leukemia inhibitors (preprint) &amp; AbbVie–Latent Labs, Anthropic&#x27;s $100M Claude Conjectures biology grants, RAGNO cell knowledge agent swarms (preprint), Physical Review Letters AI superconductor screening, Oxford&#x27;s SpecDeck NMR agent, and U.S. Army ARL&#x27;s analog ECRAM AI chip on the cover of Device.</p>]]></content:encoded>
+      <enclosure url="https://tsabin10.github.io/frontier-signal-podcast/audio/Frontier_Signal_2026-12-19.mp3" length="4831839" type="audio/mpeg"/>
+      <itunes:author>Elena &amp; Marcus</itunes:author>
+      <itunes:summary>Today on Frontier Signal (40m 16s): Google Gemini Helium &amp; Mistral 5 with NVIDIA, the 4-state federal AI safety lawsuit &amp; House Democrats' AI Bill of Rights, the €2.3M REVIVE 3D human liver drug-rescue consortium &amp; Dec 2026 FDA AI clearances, SCARdock 2.0 covalent leukemia inhibitors (preprint) &amp; AbbVie–Latent Labs, Anthropic's $100M Claude Conjectures biology grants, RAGNO cell knowledge agent swarms (preprint), Physical Review Letters AI superconductor screening, Oxford's SpecDeck NMR agent, and U.S. Army ARL's analog ECRAM AI chip on the cover of Device.</itunes:summary>
+      <itunes:duration>2416</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:image href="https://tsabin10.github.io/frontier-signal-podcast/assets/Frontier_Signal_Thumbnail.jpg"/>
+      <itunes:episode>1</itunes:episode>
+    </item>
+    <item>
+      <title>Frontier Signal — Official Show Trailer</title>
+      <itunes:title>Frontier Signal — Official Show Trailer</itunes:title>
+      <link>https://tsabin10.github.io/frontier-signal-podcast/#trailer</link>
+      <guid isPermaLink="false">frontier-signal:trailer</guid>
+      <pubDate>Sat, 19 Dec 2026 07:00:00 -0800</pubDate>
+      <description>Meet Elena and Marcus and discover Frontier Signal—your daily 30-to-60-minute fact-checked deep dive into frontier AI, medicine, biology, and physics.</description>
+      <content:encoded><![CDATA[<p>Meet Elena and Marcus and discover Frontier Signal—your daily 30-to-60-minute fact-checked deep dive into frontier AI, medicine, biology, and physics.</p>]]></content:encoded>
+      <enclosure url="https://tsabin10.github.io/frontier-signal-podcast/audio/Frontier_Signal_Trailer.mp3" length="1205589" type="audio/mpeg"/>
+      <itunes:author>Elena &amp; Marcus</itunes:author>
+      <itunes:summary>Meet Elena and Marcus and discover Frontier Signal—your daily 30-to-60-minute fact-checked deep dive into frontier AI, medicine, biology, and physics.</itunes:summary>
+      <itunes:duration>75</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>trailer</itunes:episodeType>
+      <itunes:image href="https://tsabin10.github.io/frontier-signal-podcast/assets/Frontier_Signal_Thumbnail.jpg"/>
+    </item>
+  </channel>
+</rss>

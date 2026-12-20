@@ -1,0 +1,94 @@
+{
+  "base_url": "https://tsabin10.github.io/frontier-signal-podcast",
+  "drive_folder_id": "1EIrViVu_atkbLTiKD0zXQuBgzKyeDuLs",
+  "episodes": {
+    "1:2026-12-19": {
+      "audio_bytes": 4831839,
+      "audio_filename": "Frontier_Signal_2026-12-19.mp3",
+      "audio_id": "1EFY-x7etMl6bz0NFMsP62jk4HnrEevYI",
+      "audio_modified": "2026-12-19T15:58:56.531Z",
+      "date": "2026-12-19",
+      "duration_seconds": 2416,
+      "episode_number": 1,
+      "folder_id": "1N3LDLglLfQRsUHIK9xvcnkR-2O75piwL",
+      "folder_name": "Episode 1 — 2026-12-19",
+      "guid": "frontier-signal:episode:1:2026-12-19",
+      "metadata": {
+        "audio_filename": "Frontier_Signal_2026-12-19.mp3",
+        "date": "2026-12-19",
+        "description": "Today on Frontier Signal (40m 16s): Google Gemini Helium & Mistral 5 with NVIDIA, the 4-state federal AI safety lawsuit & House Democrats' AI Bill of Rights, the €2.3M REVIVE 3D human liver drug-rescue consortium & Dec 2026 FDA AI clearances, SCARdock 2.0 covalent leukemia inhibitors (preprint) & AbbVie–Latent Labs, Anthropic's $100M Claude Conjectures biology grants, RAGNO cell knowledge agent swarms (preprint), Physical Review Letters AI superconductor screening, Oxford's SpecDeck NMR agent, and U.S. Army ARL's analog ECRAM AI chip on the cover of Device.",
+        "duration_hms": "00:40:16",
+        "duration_seconds": 2416,
+        "episode_number": 1,
+        "episode_type": "full",
+        "explicit": false,
+        "pub_date_rfc2822": "Sat, 19 Dec 2026 07:30:00 -0800",
+        "title": "Agentic Science, Superconductor AI, and the Governance Reckoning (Dec 19, 2026)"
+      },
+      "metadata_id": "1zM_LTfymb4rSs2sds7A0zYwbxZDup0iS",
+      "metadata_modified": "2026-12-20T19:42:12.020Z"
+    },
+    "2:2026-12-20": {
+      "audio_bytes": 4688287,
+      "audio_filename": "Frontier_Signal_2026-12-20.mp3",
+      "audio_id": "1pWqVbFSMynmyOgMGfuM2aOkvX5jNFPbG",
+      "audio_modified": "2026-12-20T15:54:42.862Z",
+      "date": "2026-12-20",
+      "duration_seconds": 2344,
+      "episode_number": 2,
+      "folder_id": "18Zhch8iqFxLkGIuwXvz_LJBqkiytVhn0",
+      "folder_name": "Episode 2 — 2026-12-20",
+      "guid": "frontier-signal:episode:2:2026-12-20",
+      "metadata": {
+        "audio_filename": "Frontier_Signal_2026-12-20.mp3",
+        "date": "2026-12-20",
+        "description": "Today on Frontier Signal (39m 04s): Google DeepMind interpretability lead Neel Nanda resigns and joins METR alongside Anthropic's Dec 18 Frontier Safety Roadmap update; Microsoft moves its post-quantum cryptography deadline up two years to end of 2027 due to AI math advances; Broadcom custom XPUs vs. NVIDIA Vera Rubin and Epoch AI's Dec 20 mega-cluster rankings; FDA's Operation TrialBlazer 40-year clinical trial overhaul; a Dec 18 randomized clinical AI guideline trial showing a 95% vs. 69% full-case prompting cliff (preprint); Broad Institute's 4M-GPU-hour SCOUT virtual tissues consortium; UBC's AEGIS de novo pan-coronavirus vaccine scaffolds (preprint); DOE/AMD's Lux supercomputer at Oak Ridge and 1,000x Photonic Flow Matching (preprint); plus APS gatemon qubit loss limits and the Dec 17–18 model wave.\n\nChapters:\n00:00 — Neel Nanda's DeepMind Exit & Anthropic's Safety Roadmap\n05:19 — Microsoft's Accelerated PQC Deadline & Mega-Cluster Silicon\n10:32 — FDA Operation TrialBlazer 40-Year Clinical Trial Overhaul\n15:26 — Clinical AI Guideline Trial: The 95% vs. 69% Prompting Cliff\n20:13 — Broad Institute's SCOUT 'Virtual Tissues' Consortium\n24:54 — UBC's AEGIS De Novo Pan-Coronavirus Vaccine Scaffolds\n29:22 — DOE/AMD Lux Supercomputer & 1,000x Photonic Flow Matching\n34:32 — Rapid-Fire Verified Roundup & Moonshot Closing Synthesis",
+        "duration_hms": "00:39:04",
+        "duration_seconds": 2344,
+        "episode_number": 2,
+        "episode_type": "full",
+        "explicit": false,
+        "pub_date_rfc2822": "Sun, 20 Dec 2026 07:55:00 -0800",
+        "title": "The Slowdown Alarm, Virtual Tissues, and Light-Speed AI (Dec 20, 2026)"
+      },
+      "metadata_id": "1ItaxJC7RZcN96o5F3AaWlBjlsBBYXEuW",
+      "metadata_modified": "2026-12-20T19:42:11.959Z"
+    }
+  },
+  "show": {
+    "cover_bytes": 320550,
+    "cover_filename": "Frontier_Signal_Thumbnail.jpg",
+    "cover_id": "12oGLIEXu6Jaa59D0EZWiIUNVgMg4IXIn",
+    "cover_modified": "2026-12-19T15:58:41.316Z",
+    "folder_id": "1noSZnX2mdg5m2cyYvqFNUKx8vuLzN3g3",
+    "metadata": {
+      "author": "Elena & Marcus",
+      "category": "Science",
+      "cover_art_filename": "Frontier_Signal_Thumbnail.jpg",
+      "description": "Welcome to Frontier Signal—your daily deep dive into artificial intelligence across technology, medicine, biology, and physics. Hosted by Elena and Marcus, every 30-60-minute episode unpacks the most consequential breakthroughs from the past 24-48 hours through a first-principles, moonshot lens—without the hype. Every study, model release, clinical trial, and hardware claim is fact-checked against primary sources including Nature, Science, Cell, Physical Review Letters, arXiv, bioRxiv, and official lab releases, clearly distinguishing peer-reviewed results from preprints and open bottlenecks.",
+      "explicit": false,
+      "language": "en-us",
+      "owner_email": "tsabin10@gmail.com",
+      "show_title": "Frontier Signal",
+      "subcategory": "Natural Sciences",
+      "subtitle": "Daily fact-checked deep dives into AI across technology, medicine, biology, and physics",
+      "trailer": {
+        "audio_filename": "Frontier_Signal_Trailer.mp3",
+        "description": "Meet Elena and Marcus and discover Frontier Signal—your daily 30-to-60-minute fact-checked deep dive into frontier AI, medicine, biology, and physics.",
+        "duration_hms": "00:01:15",
+        "duration_seconds": 75,
+        "episode_type": "trailer",
+        "pub_date_rfc2822": "Sat, 19 Dec 2026 07:00:00 -0800",
+        "title": "Frontier Signal — Official Show Trailer"
+      }
+    },
+    "metadata_id": "1gyAtyU7Md3jjcGbu1DM_W0E7E7-Af6sg",
+    "metadata_modified": "2026-12-20T19:42:12.200Z",
+    "trailer_bytes": 1205589,
+    "trailer_duration": 75,
+    "trailer_filename": "Frontier_Signal_Trailer.mp3",
+    "trailer_guid": "frontier-signal:trailer",
+    "trailer_id": "1r1_Zsni7kWoE7-JJHK-0-9SuFC2P1R6k",
+    "trailer_modified": "2026-12-19T15:58:43.882Z"
+  }
+}
