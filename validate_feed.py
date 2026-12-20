@@ -247,7 +247,11 @@ def validate_live(feed_url: str) -> tuple[list[str], list[str]]:
             c_len = int(h.get("content-length") or -1)
             check(st == 200, f"HEAD {url} -> HTTP 200", f"HEAD {url} -> HTTP {st}")
             check("bytes" in accept_ranges.lower(), f"Accept-Ranges: {accept_ranges} ({url})", f"Missing Accept-Ranges: bytes on {url} (got {accept_ranges!r})")
-            check("audio/mpeg" in c_type.lower(), f"Content-Type: {c_type} ({url})", f"Unexpected Content-Type on {url}: {c_type!r}")
+            check(
+                "audio/mpeg" in c_type.lower() or "audio/mp3" in c_type.lower(),
+                f"Content-Type: {c_type} ({url})",
+                f"Unexpected Content-Type on {url}: {c_type!r}",
+            )
             check(c_len == expected_len, f"Exact Content-Length match: {c_len} bytes ({url})", f"Content-Length mismatch on {url}: server={c_len} vs feed={expected_len}")
         except Exception as exc:
             errors.append(f"HEAD {url} failed: {exc}")
