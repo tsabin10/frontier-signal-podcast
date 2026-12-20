@@ -641,6 +641,45 @@ def write_text_atomic(path: Path, content: str) -> None:
     os.replace(tmp, path)
 
 
+def run_youtube_shorts_sync(drive_folder_id: str, dry_run: bool) -> dict[str, Any]:
+    shorts_script = Path(__file__).resolve().parent / "upload_shorts.py"
+    if not shorts_script.exists():
+        return {"status": "skipped_missing_script"}
+    if not dry_run and not os.environ.get("YOUTUBE_FRONTIER_SIGNAL_REFRESH_TOKEN", "").strip():
+        log("Skipping YouTube Shorts upload (YOUTUBE_FRONTIER_SIGNAL_REFRESH_TOKEN not set).")
+        return {"status": "skipped_missing_token"}
+
+    cmd = [
+        sys.executable,
+        str(shorts_script),
+        "--drive-folder-id",
+        drive_folder_id,
+        "--json-summary",
+    ]
+    if dry_run:
+        cmd.append("--dry-run")
+
+    res = subprocess.run(cmd, text=True, capture_output=True, check=False)
+    if res.stderr.strip():
+        for line in res.stderr.strip().splitlines():
+            log(f"[shorts] {line}")
+
+    stdout = res.stdout.strip()
+    if stdout:
+        try:
+            parsed = json.loads(stdout)
+            if isinstance(parsed, dict):
+                return parsed
+        except json.JSONDecodeError:
+            pass
+
+    return {
+        "status": "failed",
+        "returncode": res.returncode,
+        "stderr": res.stderr.strip()[:500],
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Sync Frontier Signal from Google Drive to RSS.")
     parser.add_argument("--drive-folder-id", default=DEFAULT_DRIVE_FOLDER_ID)
@@ -653,6 +692,7 @@ def main() -> int:
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--no-push", action="store_true")
     parser.add_argument("--force", action="store_true")
+    parser.add_argument("--skip-shorts", action="store_true")
     parser.add_argument("--json-summary", action="store_true")
     args = parser.parse_args()
 
@@ -986,13 +1026,26 @@ def main() -> int:
     )
 
     if args.dry_run:
+        shorts_summary = (
+            {"status": "skipped_flag"}
+            if args.skip_shorts
+            else run_youtube_shorts_sync(args.drive_folder_id, dry_run=True)
+        )
+        rss_status = "changes_pending" if has_changes else "up_to_date"
+        combined_status = (
+            "changes_pending"
+            if (has_changes or shorts_summary.get("status") == "changes_pending")
+            else "up_to_date"
+        )
         summary = {
-            "status": "changes_pending" if has_changes else "up_to_date",
+            "status": combined_status,
+            "rss_status": rss_status,
             "feed_url": f"{args.base_url.rstrip('/')}/feed.xml",
             "changes": changes,
             "new_episodes": [e for e in published_episodes_summary if e["is_new"]],
             "total_episodes": len(published_episodes_summary),
             "pushed": False,
+            "youtube_shorts": shorts_summary,
         }
         if args.json_summary:
             print(json.dumps(summary, indent=2))
@@ -1001,18 +1054,33 @@ def main() -> int:
         return 0
 
     if not has_changes:
+        shorts_summary = (
+            {"status": "skipped_flag"}
+            if args.skip_shorts
+            else run_youtube_shorts_sync(args.drive_folder_id, dry_run=False)
+        )
+        combined_status = (
+            "shorts_uploaded"
+            if shorts_summary.get("status") in ("uploaded", "partial")
+            else "up_to_date"
+        )
         summary = {
-            "status": "up_to_date",
+            "status": combined_status,
+            "rss_status": "up_to_date",
             "feed_url": f"{args.base_url.rstrip('/')}/feed.xml",
             "changes": [],
             "new_episodes": [],
             "total_episodes": len(published_episodes_summary),
             "pushed": False,
+            "youtube_shorts": shorts_summary,
         }
         if args.json_summary:
             print(json.dumps(summary, indent=2))
         else:
-            log("Feed is already up to date; no commit created.")
+            log(
+                "Feed is already up to date; no commit created. "
+                f"Shorts status={shorts_summary.get('status')}"
+            )
         return 0
 
     # Write site files atomically (only rewrite feed.xml when semantically changed)
@@ -1049,6 +1117,11 @@ def main() -> int:
             pushed = True
             log(f"Published commit {commit_sha} to gh-pages: {commit_msg}")
 
+    shorts_summary = (
+        {"status": "skipped_flag"}
+        if args.skip_shorts
+        else run_youtube_shorts_sync(args.drive_folder_id, dry_run=False)
+    )
     summary = {
         "status": "published" if pushed else "updated_local",
         "feed_url": f"{args.base_url.rstrip('/')}/feed.xml",
@@ -1060,11 +1133,15 @@ def main() -> int:
         "trailer_duration_seconds": trailer_duration,
         "commit": commit_sha,
         "pushed": pushed,
+        "youtube_shorts": shorts_summary,
     }
     if args.json_summary:
         print(json.dumps(summary, indent=2))
     else:
-        log(f"Sync complete: status={summary['status']}, episodes={summary['total_episodes']}")
+        log(
+            f"Sync complete: status={summary['status']}, episodes={summary['total_episodes']}, "
+            f"shorts={shorts_summary.get('status')}"
+        )
     return 0
 
 
