@@ -2,3 +2,4 @@
 __pycache__/
 *.pyc
 .tmp/
+youtube_shorts_state.json

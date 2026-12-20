@@ -22,5 +22,23 @@ python3 validate_feed.py --local .site/feed.xml
 python3 validate_feed.py --live https://tsabin10.github.io/frontier-signal-podcast/feed.xml
 ```
 
+## YouTube Shorts Automation (`upload_shorts.py`)
+Uploads and schedules new Shorts from each episode's `shorts_metadata.json` via the YouTube Data API v3 (`videos.insert`, `categoryId: "28"`, `privacyStatus: "private"`, `selfDeclaredMadeForKids: false`).
+
+- **Required env vars**: `YOUTUBE_OAUTH_CLIENT_ID`, `YOUTUBE_OAUTH_CLIENT_SECRET`, and `YOUTUBE_FRONTIER_SIGNAL_REFRESH_TOKEN` (dedicated to the **Frontier Signal** channel; `UCf3DUEotWjuUzgcZ9aHNb1Q` is explicitly blocked).
+- **Duplicate tracking**: Local manifest `youtube_shorts_state.json` (gitignored), saved atomically after each upload.
+- **Scheduling**: Uses `scheduled_publish_iso` (`09:00`, `13:00`, `17:00` `America/Los_Angeles`). If any slot is in the past, schedules the first clip 15 minutes from now and spaces remaining clips 4 hours apart.
+
+```bash
+# Preview pending Shorts and computed publishAt times without uploading
+python3 upload_shorts.py --dry-run --json-summary
+
+# Upload & schedule all new Shorts (optionally restrict with --episodes 1,2)
+python3 upload_shorts.py --json-summary
+
+# Re-verify scheduled status via videos.list
+python3 upload_shorts.py --verify-only --json-summary
+```
+
 ## Scaling Note
 At ~4.8 MB per daily episode, GitHub Pages comfortably holds ~200 episodes (~6+ months) before approaching its 1 GB soft repository limit. To migrate audio hosting to Cloudflare R2 (or another CDN) later without changing the RSS feed URL, pass `--base-url` for audio URLs or update the enclosure host while keeping `feed.xml` on GitHub Pages.
