@@ -3,10 +3,18 @@
   "drive_folder_id": "1EIrViVu_atkbLTiKD0zXQuBgzKyeDuLs",
   "episodes": {
     "1:2026-12-19": {
-      "audio_bytes": 4831839,
-      "audio_filename": "Frontier_Signal_2026-12-19.mp3",
+      "audio_bytes": 38651460,
+      "audio_filename": "Frontier_Signal_2026-12-19_128k.mp3",
       "audio_id": "1EFY-x7etMl6bz0NFMsP62jk4HnrEevYI",
       "audio_modified": "2026-12-19T15:58:56.531Z",
+      "audio_spec": {
+        "avg_kbps": 128.0,
+        "duration_seconds": 2415.67,
+        "frame_count": 92475,
+        "mpeg_version": 1.0,
+        "sample_rate": 44100,
+        "spotify_compliant": true
+      },
       "date": "2026-12-19",
       "duration_seconds": 2416,
       "episode_number": 1,
@@ -26,13 +34,23 @@
         "title": "Agentic Science, Superconductor AI, and the Governance Reckoning (Dec 19, 2026)"
       },
       "metadata_id": "1zM_LTfymb4rSs2sds7A0zYwbxZDup0iS",
-      "metadata_modified": "2026-12-20T19:42:12.020Z"
+      "metadata_modified": "2026-12-20T19:42:12.020Z",
+      "source_audio_filename": "Frontier_Signal_2026-12-19.mp3",
+      "transcoded": true
     },
     "2:2026-12-20": {
-      "audio_bytes": 4688287,
-      "audio_filename": "Frontier_Signal_2026-12-20.mp3",
+      "audio_bytes": 37503379,
+      "audio_filename": "Frontier_Signal_2026-12-20_128k.mp3",
       "audio_id": "1pWqVbFSMynmyOgMGfuM2aOkvX5jNFPbG",
       "audio_modified": "2026-12-20T15:54:42.862Z",
+      "audio_spec": {
+        "avg_kbps": 128.0,
+        "duration_seconds": 2343.92,
+        "frame_count": 89728,
+        "mpeg_version": 1.0,
+        "sample_rate": 44100,
+        "spotify_compliant": true
+      },
       "date": "2026-12-20",
       "duration_seconds": 2344,
       "episode_number": 2,
@@ -52,13 +70,23 @@
         "title": "The Slowdown Alarm, Virtual Tissues, and Light-Speed AI (Dec 20, 2026)"
       },
       "metadata_id": "1ItaxJC7RZcN96o5F3AaWlBjlsBBYXEuW",
-      "metadata_modified": "2026-12-20T19:42:11.959Z"
+      "metadata_modified": "2026-12-20T19:42:11.959Z",
+      "source_audio_filename": "Frontier_Signal_2026-12-20.mp3",
+      "transcoded": true
     },
     "3:2026-12-21": {
-      "audio_bytes": 4608789,
-      "audio_filename": "Frontier_Signal_2026-12-21.mp3",
+      "audio_bytes": 36867265,
+      "audio_filename": "Frontier_Signal_2026-12-21_128k.mp3",
       "audio_id": "1HFslIfns8OopgvRi8MIg0E5hxkGmAngb",
       "audio_modified": "2026-12-21T09:14:12.953Z",
+      "audio_spec": {
+        "avg_kbps": 128.0,
+        "duration_seconds": 2304.16,
+        "frame_count": 88206,
+        "mpeg_version": 1.0,
+        "sample_rate": 44100,
+        "spotify_compliant": true
+      },
       "date": "2026-12-21",
       "duration_seconds": 2304,
       "episode_number": 3,
@@ -78,7 +106,9 @@
         "title": "Local Superintelligence, Hidden Proteomes, and Quantum Fiber (Dec 21, 2026)"
       },
       "metadata_id": "1Ej_v0g_pXwy6viexiQnTEyJxR_7Q30hk",
-      "metadata_modified": "2026-12-21T09:13:58.258Z"
+      "metadata_modified": "2026-12-21T09:13:58.258Z",
+      "source_audio_filename": "Frontier_Signal_2026-12-21.mp3",
+      "transcoded": true
     }
   },
   "show": {
@@ -111,11 +141,21 @@
     },
     "metadata_id": "1MZot0DGsxNa3JpN-Pkj_-pnTfYKU_Gp2",
     "metadata_modified": "2026-12-21T08:26:19.652Z",
+    "source_trailer_filename": "Frontier_Signal_Trailer.mp3",
     "trailer_bytes": 1205589,
     "trailer_duration": 75,
     "trailer_filename": "Frontier_Signal_Trailer.mp3",
     "trailer_guid": "frontier-signal:trailer",
     "trailer_id": "1r1_Zsni7kWoE7-JJHK-0-9SuFC2P1R6k",
-    "trailer_modified": "2026-12-19T15:58:43.882Z"
+    "trailer_modified": "2026-12-19T15:58:43.882Z",
+    "trailer_spec": {
+      "avg_kbps": 128.0,
+      "duration_seconds": 75.31,
+      "frame_count": 2883,
+      "mpeg_version": 1.0,
+      "sample_rate": 44100,
+      "spotify_compliant": true
+    },
+    "trailer_transcoded": false
   }
 }
