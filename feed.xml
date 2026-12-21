@@ -5,15 +5,15 @@
     <link>https://tsabin10.github.io/frontier-signal-podcast/</link>
     <language>en-us</language>
     <copyright>© 2026 Frontier Signal</copyright>
-    <description>Welcome to Frontier Signal—your daily deep dive into artificial intelligence across technology, medicine, biology, and physics. Hosted by Elena and Marcus, every 30-60-minute episode unpacks the most consequential breakthroughs from the past 24-48 hours through a first-principles, moonshot lens—without the hype. Every study, model release, clinical trial, and hardware claim is fact-checked against primary sources including Nature, Science, Cell, Physical Review Letters, arXiv, bioRxiv, and official lab releases, clearly distinguishing peer-reviewed results from preprints and open bottlenecks.</description>
+    <description>Welcome to Frontier Signal—your Monday, Wednesday, and Friday deep dive into artificial intelligence across technology, medicine, biology, and physics. Hosted by Elena and Marcus, every 30-60-minute episode unpacks the most consequential breakthroughs through a first-principles, moonshot lens—without the hype. Every study, model release, clinical trial, and hardware claim is fact-checked against primary sources including Nature, Science, Cell, Physical Review Letters, arXiv, bioRxiv, and official lab releases, clearly distinguishing peer-reviewed results from preprints and open bottlenecks.</description>
     <atom:link href="https://tsabin10.github.io/frontier-signal-podcast/feed.xml" rel="self" type="application/rss+xml"/>
     <pubDate>Sun, 20 Dec 2026 07:55:00 -0800</pubDate>
-    <lastBuildDate>Sun, 20 Dec 2026 19:58:16 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 09:00:36 +0000</lastBuildDate>
     <generator>Frontier Signal Drive-to-RSS Publisher</generator>
     <itunes:type>episodic</itunes:type>
     <itunes:author>Elena &amp; Marcus</itunes:author>
-    <itunes:subtitle>Daily fact-checked deep dives into AI across technology, medicine, biology, and physics</itunes:subtitle>
-    <itunes:summary>Welcome to Frontier Signal—your daily deep dive into artificial intelligence across technology, medicine, biology, and physics. Hosted by Elena and Marcus, every 30-60-minute episode unpacks the most consequential breakthroughs from the past 24-48 hours through a first-principles, moonshot lens—without the hype. Every study, model release, clinical trial, and hardware claim is fact-checked against primary sources including Nature, Science, Cell, Physical Review Letters, arXiv, bioRxiv, and official lab releases, clearly distinguishing peer-reviewed results from preprints and open bottlenecks.</itunes:summary>
+    <itunes:subtitle>Mon/Wed/Fri fact-checked deep dives into AI across technology, medicine, biology, and physics</itunes:subtitle>
+    <itunes:summary>Welcome to Frontier Signal—your Monday, Wednesday, and Friday deep dive into artificial intelligence across technology, medicine, biology, and physics. Hosted by Elena and Marcus, every 30-60-minute episode unpacks the most consequential breakthroughs through a first-principles, moonshot lens—without the hype. Every study, model release, clinical trial, and hardware claim is fact-checked against primary sources including Nature, Science, Cell, Physical Review Letters, arXiv, bioRxiv, and official lab releases, clearly distinguishing peer-reviewed results from preprints and open bottlenecks.</itunes:summary>
     <itunes:explicit>false</itunes:explicit>
     <itunes:owner>
       <itunes:name>Elena &amp; Marcus</itunes:name>
@@ -89,11 +89,11 @@ Chapters:
       <link>https://tsabin10.github.io/frontier-signal-podcast/#trailer</link>
       <guid isPermaLink="false">frontier-signal:trailer</guid>
       <pubDate>Sat, 19 Dec 2026 07:00:00 -0800</pubDate>
-      <description>Meet Elena and Marcus and discover Frontier Signal—your daily 30-to-60-minute fact-checked deep dive into frontier AI, medicine, biology, and physics.</description>
-      <content:encoded><![CDATA[<p>Meet Elena and Marcus and discover Frontier Signal—your daily 30-to-60-minute fact-checked deep dive into frontier AI, medicine, biology, and physics.</p>]]></content:encoded>
+      <description>Meet Elena and Marcus and discover Frontier Signal—your Monday, Wednesday, and Friday 30-to-60-minute fact-checked deep dive into frontier AI, medicine, biology, and physics.</description>
+      <content:encoded><![CDATA[<p>Meet Elena and Marcus and discover Frontier Signal—your Monday, Wednesday, and Friday 30-to-60-minute fact-checked deep dive into frontier AI, medicine, biology, and physics.</p>]]></content:encoded>
       <enclosure url="https://tsabin10.github.io/frontier-signal-podcast/audio/Frontier_Signal_Trailer.mp3" length="1205589" type="audio/mpeg"/>
       <itunes:author>Elena &amp; Marcus</itunes:author>
-      <itunes:summary>Meet Elena and Marcus and discover Frontier Signal—your daily 30-to-60-minute fact-checked deep dive into frontier AI, medicine, biology, and physics.</itunes:summary>
+      <itunes:summary>Meet Elena and Marcus and discover Frontier Signal—your Monday, Wednesday, and Friday 30-to-60-minute fact-checked deep dive into frontier AI, medicine, biology, and physics.</itunes:summary>
       <itunes:duration>75</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>trailer</itunes:episodeType>
