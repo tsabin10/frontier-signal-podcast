@@ -42,5 +42,8 @@ python3 upload_shorts.py --json-summary
 python3 upload_shorts.py --verify-only --json-summary
 ```
 
+## Audio Normalization
+Every audio file synced from Drive is inspected before publishing. Files that are already Spotify-compliant (`MPEG-1`, `>=44.1 kHz`, `>=96 kbps`, such as the show trailer) are published untouched. Non-compliant episodes (such as `MPEG-2`, `22.05 kHz`, `16 kbps`) are automatically transcoded with `ffmpeg` (`libmp3lame`) to **MPEG-1 Layer III, 44.1 kHz, 128 kbps CBR mono** using a versioned filename (`*_128k.mp3`) so Spotify re-fetches the updated audio while preserving the stable `<guid>`.
+
 ## Scaling Note
-At ~4.8 MB per daily episode, GitHub Pages comfortably holds ~200 episodes (~6+ months) before approaching its 1 GB soft repository limit. To migrate audio hosting to Cloudflare R2 (or another CDN) later without changing the RSS feed URL, pass `--base-url` for audio URLs or update the enclosure host while keeping `feed.xml` on GitHub Pages.
+At ~37 MB per 40-minute episode encoded at 128 kbps, GitHub Pages comfortably holds ~25 episodes before approaching its 1 GB soft repository limit. To migrate audio hosting to Cloudflare R2 (or another CDN) later without changing the RSS feed URL, pass `--base-url` for audio URLs or update the enclosure host while keeping `feed.xml` on GitHub Pages.

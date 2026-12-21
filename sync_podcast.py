@@ -42,6 +42,10 @@ SAMPLE_RATES_V1 = (44100, 48000, 32000, 0)
 SAMPLE_RATES_V2 = (22050, 24000, 16000, 0)
 SAMPLE_RATES_V25 = (11025, 12000, 8000, 0)
 
+TARGET_MP3_KBPS = 128
+MIN_SPOTIFY_KBPS = 95.0
+MIN_SPOTIFY_SAMPLE_RATE = 44100
+
 RSS_NAMESPACES = {
     "itunes": "http://www.itunes.com/dtds/podcast-1.0.dtd",
     "content": "http://purl.org/rss/1.0/modules/content/",
@@ -101,8 +105,8 @@ def drive_read_json(file_id: str) -> dict[str, Any]:
         return data
 
 
-def _parse_mpeg_frame_header(data: bytes, offset: int) -> tuple[int, int, int, int] | None:
-    """Return (bitrate_bps, sample_rate, samples_per_frame, frame_len) if valid Layer III header."""
+def _parse_mpeg_frame_header(data: bytes, offset: int) -> tuple[float, int, int, int, int] | None:
+    """Return (mpeg_version, bitrate_bps, sample_rate, samples_per_frame, frame_len) for Layer III."""
     if offset + 4 > len(data):
         return None
     if data[offset] != 0xFF or (data[offset + 1] & 0xE0) != 0xE0:
@@ -116,22 +120,24 @@ def _parse_mpeg_frame_header(data: bytes, offset: int) -> tuple[int, int, int, i
     if ver_id == 1 or layer != 1 or br_idx in (0, 15) or sr_idx == 3:
         return None
     if ver_id == 3:  # MPEG 1 Layer III
+        mpeg_ver = 1.0
         br = BITRATES_V1_L3[br_idx] * 1000
         sr = SAMPLE_RATES_V1[sr_idx]
         spf = 1152
         frame_len = (144 * br) // sr + pad
     else:  # MPEG 2 / 2.5 Layer III
+        mpeg_ver = 2.0 if ver_id == 2 else 2.5
         br = BITRATES_V2_L3[br_idx] * 1000
         sr = SAMPLE_RATES_V2[sr_idx] if ver_id == 2 else SAMPLE_RATES_V25[sr_idx]
         spf = 576
         frame_len = (72 * br) // sr + pad
     if sr <= 0 or frame_len < 4:
         return None
-    return br, sr, spf, frame_len
+    return mpeg_ver, br, sr, spf, frame_len
 
 
-def compute_mp3_duration_seconds(path: Path) -> float:
-    """Compute MP3 duration by walking MPEG Layer III frames (pure Python stdlib)."""
+def inspect_mp3_spec(path: Path) -> dict[str, Any]:
+    """Inspect MPEG Layer III version, sample rate, average audio bitrate, and duration."""
     data = path.read_bytes()
     size = len(data)
     pos = 0
@@ -151,7 +157,10 @@ def compute_mp3_duration_seconds(path: Path) -> float:
     end = size - 128 if size >= 128 and data[-128:-125] == b"TAG" else size
 
     total_samples = 0
+    audio_bytes = 0
     sample_rate = 0
+    mpeg_version = 0.0
+    frame_count = 0
     first_frame_checked = False
     i = pos
 
@@ -160,7 +169,7 @@ def compute_mp3_duration_seconds(path: Path) -> float:
         if hdr is None:
             i += 1
             continue
-        _br, sr, spf, frame_len = hdr
+        ver, _br, sr, spf, frame_len = hdr
         if i + frame_len > end:
             break
         if not first_frame_checked:
@@ -169,18 +178,117 @@ def compute_mp3_duration_seconds(path: Path) -> float:
                 i += 1
                 continue
             first_frame_checked = True
-            sample_rate = sr
             frame_bytes = data[i : i + frame_len]
-            # Exclude leading Xing / Info VBR/CBR metadata header frame from audio duration
+            # Exclude leading Xing / Info VBR/CBR metadata header frame from audio specs
             if b"Xing" in frame_bytes or b"Info" in frame_bytes:
                 i += frame_len
                 continue
+        if sample_rate == 0:
+            sample_rate = sr
+            mpeg_version = ver
         total_samples += spf
+        audio_bytes += frame_len
+        frame_count += 1
         i += frame_len
 
-    if sample_rate <= 0:
-        return 0.0
-    return total_samples / sample_rate
+    duration = (total_samples / sample_rate) if sample_rate > 0 else 0.0
+    avg_kbps = ((audio_bytes * 8.0) / (duration * 1000.0)) if duration > 0 else 0.0
+    spotify_compliant = (
+        mpeg_version == 1.0
+        and sample_rate >= MIN_SPOTIFY_SAMPLE_RATE
+        and avg_kbps >= MIN_SPOTIFY_KBPS
+    )
+    return {
+        "mpeg_version": mpeg_version,
+        "sample_rate": sample_rate,
+        "avg_kbps": round(avg_kbps, 1),
+        "duration_seconds": round(duration, 2),
+        "frame_count": frame_count,
+        "spotify_compliant": spotify_compliant,
+    }
+
+
+def compute_mp3_duration_seconds(path: Path) -> float:
+    """Compute MP3 duration by walking MPEG Layer III frames (pure Python stdlib)."""
+    return float(inspect_mp3_spec(path)["duration_seconds"])
+
+
+def ensure_spotify_compliant_mp3(
+    raw_path: Path,
+    audio_dir: Path,
+    source_filename: str,
+    target_kbps: int = TARGET_MP3_KBPS,
+) -> tuple[str, bool, dict[str, Any]]:
+    """Ensure MP3 is MPEG-1, >=44.1 kHz, >=96 kbps; transcode with ffmpeg if needed."""
+    audio_dir.mkdir(parents=True, exist_ok=True)
+    in_spec = inspect_mp3_spec(raw_path)
+    if in_spec["spotify_compliant"]:
+        dest = audio_dir / source_filename
+        if raw_path.resolve() != dest.resolve():
+            os.replace(raw_path, dest)
+        log(
+            f"  Audio OK (already Spotify-compliant: MPEG-{in_spec['mpeg_version']:g}, "
+            f"{in_spec['sample_rate']} Hz, {in_spec['avg_kbps']} kbps): {source_filename}"
+        )
+        return source_filename, False, in_spec
+
+    published_filename = f"{Path(source_filename).stem}_{target_kbps}k.mp3"
+    dest = audio_dir / published_filename
+    tmp_out = audio_dir / f".{published_filename}.tmp"
+    log(
+        f"  Transcoding {source_filename} (MPEG-{in_spec['mpeg_version']:g}, "
+        f"{in_spec['sample_rate']} Hz, {in_spec['avg_kbps']} kbps) -> "
+        f"{published_filename} (MPEG-1, 44100 Hz, {target_kbps}k mono)..."
+    )
+    try:
+        if tmp_out.exists():
+            tmp_out.unlink()
+        run_cmd(
+            [
+                "ffmpeg",
+                "-y",
+                "-v",
+                "error",
+                "-i",
+                str(raw_path),
+                "-vn",
+                "-map_metadata",
+                "0",
+                "-c:a",
+                "libmp3lame",
+                "-ar",
+                "44100",
+                "-ac",
+                "1",
+                "-b:a",
+                f"{target_kbps}k",
+                "-id3v2_version",
+                "3",
+                str(tmp_out),
+            ]
+        )
+        if not tmp_out.exists() or tmp_out.stat().st_size == 0:
+            raise RuntimeError(f"ffmpeg produced empty output for {published_filename}")
+        out_spec = inspect_mp3_spec(tmp_out)
+        if not out_spec["spotify_compliant"]:
+            raise RuntimeError(
+                f"Transcoded file {published_filename} still failed Spotify compliance: {out_spec}"
+            )
+        os.replace(tmp_out, dest)
+    except Exception:
+        if tmp_out.exists():
+            tmp_out.unlink()
+        raise
+    finally:
+        if raw_path.exists():
+            raw_path.unlink()
+
+    log(
+        f"  Transcode verified: {published_filename} -> MPEG-{out_spec['mpeg_version']:g}, "
+        f"{out_spec['sample_rate']} Hz, {out_spec['avg_kbps']} kbps, "
+        f"{dest.stat().st_size} bytes, {out_spec['duration_seconds']:.2f}s"
+    )
+    return published_filename, True, out_spec
 
 
 def normalize_rfc2822(date_str: str | None, fallback_iso_date: str | None = None) -> tuple[str, datetime]:
@@ -271,8 +379,17 @@ def find_episode_mp3(
     return None
 
 
-def resolve_duration(mp3_path: Path, meta_duration: Any, label: str) -> int:
-    measured = compute_mp3_duration_seconds(mp3_path)
+def resolve_duration(
+    mp3_path: Path,
+    meta_duration: Any,
+    label: str,
+    measured_override: float | None = None,
+) -> int:
+    measured = (
+        measured_override
+        if measured_override is not None
+        else compute_mp3_duration_seconds(mp3_path)
+    )
     measured_int = round(measured) if measured > 0 else 0
     meta_int = 0
     if meta_duration is not None:
@@ -778,34 +895,67 @@ def main() -> int:
         changes.append(f"cover:{cover_filename}")
 
     trailer_meta = show_meta.get("trailer") or {}
-    trailer_filename = str(trailer_meta.get("audio_filename") or "Frontier_Signal_Trailer.mp3")
-    trailer_file = find_file_by_name(show_items, trailer_filename)
+    source_trailer_filename = str(
+        trailer_meta.get("audio_filename") or "Frontier_Signal_Trailer.mp3"
+    )
+    trailer_file = find_file_by_name(show_items, source_trailer_filename)
     if trailer_file is None:
-        raise RuntimeError(f"Trailer MP3 {trailer_filename} missing inside Show Assets")
+        raise RuntimeError(f"Trailer MP3 {source_trailer_filename} missing inside Show Assets")
 
-    trailer_local = audio_dir / trailer_filename
+    prev_source_trailer = prev_show.get("source_trailer_filename") or prev_show.get("trailer_filename")
+    prev_trailer_published = prev_show.get("trailer_filename") or source_trailer_filename
+    prev_trailer_local = audio_dir / prev_trailer_published
+    prev_trailer_spec = prev_show.get("trailer_spec") if isinstance(prev_show.get("trailer_spec"), dict) else None
+    trailer_spec_needs_upgrade = False
+    if prev_trailer_local.exists():
+        if prev_trailer_spec is None:
+            prev_trailer_spec = inspect_mp3_spec(prev_trailer_local)
+        trailer_spec_needs_upgrade = not bool(prev_trailer_spec.get("spotify_compliant"))
+
     trailer_changed = (
         args.force
         or prev_show.get("trailer_id") != trailer_file["id"]
         or prev_show.get("trailer_modified") != trailer_file.get("modifiedTime")
-        or prev_show.get("trailer_filename") != trailer_filename
-        or not trailer_local.exists()
+        or prev_source_trailer != source_trailer_filename
+        or not prev_trailer_local.exists()
+        or trailer_spec_needs_upgrade
     )
+    trailer_transcoded = bool(prev_show.get("trailer_transcoded", False))
+    trailer_spec: dict[str, Any] = dict(prev_trailer_spec or {})
+
     if trailer_changed:
         if args.dry_run:
-            log(f"[dry-run] Would download trailer {trailer_filename}")
+            log(f"[dry-run] Would download/normalize trailer {source_trailer_filename}")
+            trailer_filename = prev_trailer_published
             trailer_bytes = int(trailer_file.get("size") or prev_show.get("trailer_bytes") or 0)
             trailer_duration = int(trailer_meta.get("duration_seconds") or prev_show.get("trailer_duration") or 0)
         else:
-            log(f"Downloading trailer {trailer_filename}...")
-            drive_download_atomic(trailer_file["id"], trailer_local)
+            log(f"Downloading trailer {source_trailer_filename}...")
+            raw_trailer_tmp = audio_dir / f".raw_{source_trailer_filename}.tmp"
+            try:
+                drive_download_atomic(trailer_file["id"], raw_trailer_tmp)
+                trailer_filename, trailer_transcoded, trailer_spec = ensure_spotify_compliant_mp3(
+                    raw_trailer_tmp, audio_dir, source_trailer_filename
+                )
+            finally:
+                if raw_trailer_tmp.exists():
+                    raw_trailer_tmp.unlink()
+            if prev_trailer_published != trailer_filename and prev_trailer_local.exists():
+                prev_trailer_local.unlink()
+                log(f"  Removed superseded trailer audio {prev_trailer_published}")
+            trailer_local = audio_dir / trailer_filename
             trailer_bytes = trailer_local.stat().st_size
             trailer_duration = resolve_duration(
-                trailer_local, trailer_meta.get("duration_seconds"), trailer_filename
+                trailer_local,
+                trailer_meta.get("duration_seconds"),
+                trailer_filename,
+                measured_override=float(trailer_spec["duration_seconds"]),
             )
             media_downloaded = True
-        changes.append(f"trailer:{trailer_filename}")
+        changes.append(f"trailer:{source_trailer_filename}")
     else:
+        trailer_filename = prev_trailer_published
+        trailer_local = audio_dir / trailer_filename
         trailer_bytes = trailer_local.stat().st_size
         trailer_duration = int(prev_show.get("trailer_duration") or 0) or resolve_duration(
             trailer_local, trailer_meta.get("duration_seconds"), trailer_filename
@@ -827,7 +977,10 @@ def main() -> int:
         ),
         "trailer_id": trailer_file["id"],
         "trailer_modified": trailer_file.get("modifiedTime"),
+        "source_trailer_filename": source_trailer_filename,
         "trailer_filename": trailer_filename,
+        "trailer_transcoded": trailer_transcoded,
+        "trailer_spec": trailer_spec,
         "trailer_bytes": trailer_bytes,
         "trailer_duration": trailer_duration,
         "trailer_guid": trailer_guid,
@@ -891,36 +1044,67 @@ def main() -> int:
         else:
             ep_meta = prev_ep["metadata"]
 
-        audio_filename = str(ep_meta.get("audio_filename") or f"Frontier_Signal_{date_str}.mp3")
+        source_audio_filename = str(ep_meta.get("audio_filename") or f"Frontier_Signal_{date_str}.mp3")
         audio_file = find_episode_mp3(ep_items, ep_meta.get("audio_filename"), date_str)
         if audio_file is None:
             log(f"WARNING: Skipping {folder['name']} (MP3 file not found yet)")
             continue
-        audio_filename = str(audio_file["name"])
-        audio_local = audio_dir / audio_filename
+        source_audio_filename = str(audio_file["name"])
+
+        prev_source_filename = prev_ep.get("source_audio_filename") or prev_ep.get("audio_filename")
+        prev_published_filename = prev_ep.get("audio_filename") or source_audio_filename
+        prev_local = audio_dir / prev_published_filename
+        prev_spec = prev_ep.get("audio_spec") if isinstance(prev_ep.get("audio_spec"), dict) else None
+        spec_needs_upgrade = False
+        if prev_local.exists():
+            if prev_spec is None:
+                prev_spec = inspect_mp3_spec(prev_local)
+            spec_needs_upgrade = not bool(prev_spec.get("spotify_compliant"))
 
         audio_changed = (
             args.force
             or is_new_ep
             or prev_ep.get("audio_id") != audio_file["id"]
             or prev_ep.get("audio_modified") != audio_file.get("modifiedTime")
-            or prev_ep.get("audio_filename") != audio_filename
-            or not audio_local.exists()
+            or prev_source_filename != source_audio_filename
+            or not prev_local.exists()
+            or spec_needs_upgrade
         )
+        was_transcoded = bool(prev_ep.get("transcoded", False))
+        audio_spec: dict[str, Any] = dict(prev_spec or {})
+
         if audio_changed:
             if args.dry_run:
-                log(f"[dry-run] Would download {audio_filename} for {folder['name']}")
+                log(f"[dry-run] Would download/normalize {source_audio_filename} for {folder['name']}")
+                audio_filename = prev_published_filename
                 audio_bytes = int(audio_file.get("size") or prev_ep.get("audio_bytes") or 0)
                 duration_sec = int(ep_meta.get("duration_seconds") or prev_ep.get("duration_seconds") or 0)
             else:
-                log(f"Downloading {audio_filename} for {folder['name']}...")
-                drive_download_atomic(audio_file["id"], audio_local)
+                log(f"Downloading {source_audio_filename} for {folder['name']}...")
+                raw_tmp = audio_dir / f".raw_{source_audio_filename}.tmp"
+                try:
+                    drive_download_atomic(audio_file["id"], raw_tmp)
+                    audio_filename, was_transcoded, audio_spec = ensure_spotify_compliant_mp3(
+                        raw_tmp, audio_dir, source_audio_filename
+                    )
+                finally:
+                    if raw_tmp.exists():
+                        raw_tmp.unlink()
+                if prev_published_filename != audio_filename and prev_local.exists():
+                    prev_local.unlink()
+                    log(f"  Removed superseded episode audio {prev_published_filename}")
+                audio_local = audio_dir / audio_filename
                 audio_bytes = audio_local.stat().st_size
                 duration_sec = resolve_duration(
-                    audio_local, ep_meta.get("duration_seconds"), audio_filename
+                    audio_local,
+                    ep_meta.get("duration_seconds"),
+                    audio_filename,
+                    measured_override=float(audio_spec["duration_seconds"]),
                 )
                 media_downloaded = True
         else:
+            audio_filename = prev_published_filename
+            audio_local = audio_dir / audio_filename
             audio_bytes = audio_local.stat().st_size
             duration_sec = int(prev_ep.get("duration_seconds") or 0) or resolve_duration(
                 audio_local, ep_meta.get("duration_seconds"), audio_filename
@@ -956,7 +1140,10 @@ def main() -> int:
             "metadata": ep_meta,
             "audio_id": audio_file["id"],
             "audio_modified": audio_file.get("modifiedTime"),
+            "source_audio_filename": source_audio_filename,
             "audio_filename": audio_filename,
+            "transcoded": was_transcoded,
+            "audio_spec": audio_spec,
             "audio_bytes": audio_bytes,
             "duration_seconds": duration_sec,
             "guid": guid,
@@ -982,7 +1169,10 @@ def main() -> int:
                 "episode_number": resolved_ep_num,
                 "date": date_str,
                 "title": ep_title,
+                "source_audio_filename": source_audio_filename,
                 "audio_filename": audio_filename,
+                "transcoded": was_transcoded,
+                "audio_spec": audio_spec,
                 "audio_bytes": audio_bytes,
                 "duration_seconds": duration_sec,
                 "guid": guid,

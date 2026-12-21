@@ -23,6 +23,14 @@ NS = {
 DURATION_HMS_RE = re.compile(r"^\d{1,2}:\d{2}(:\d{2})?$")
 USER_AGENT = "FrontierSignalFeedValidator/1.0"
 
+BITRATES_V1_L3 = (0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 0)
+BITRATES_V2_L3 = (0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160, 0)
+SAMPLE_RATES_V1 = (44100, 48000, 32000, 0)
+SAMPLE_RATES_V2 = (22050, 24000, 16000, 0)
+SAMPLE_RATES_V25 = (11025, 12000, 8000, 0)
+MIN_SPOTIFY_KBPS = 95.0
+MIN_SPOTIFY_SAMPLE_RATE = 44100
+
 
 class NoRedirectHandler(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req: Any, fp: Any, code: int, msg: str, headers: Any, newurl: str) -> Any:
@@ -64,6 +72,96 @@ def check_jpeg_dimensions(path: Path) -> tuple[bool, str]:
         seg_len = struct.unpack(">H", data[i + 2 : i + 4])[0]
         i += 2 + seg_len
     return False, f"Could not find SOF marker in {path.name}"
+
+
+def _parse_mpeg_frame_header(data: bytes, offset: int) -> tuple[float, int, int, int, int] | None:
+    if offset + 4 > len(data):
+        return None
+    if data[offset] != 0xFF or (data[offset + 1] & 0xE0) != 0xE0:
+        return None
+    b1, b2 = data[offset + 1], data[offset + 2]
+    ver_id = (b1 >> 3) & 0x03
+    layer = (b1 >> 1) & 0x03
+    br_idx = (b2 >> 4) & 0x0F
+    sr_idx = (b2 >> 2) & 0x03
+    pad = (b2 >> 1) & 0x01
+    if ver_id == 1 or layer != 1 or br_idx in (0, 15) or sr_idx == 3:
+        return None
+    if ver_id == 3:
+        mpeg_ver = 1.0
+        br = BITRATES_V1_L3[br_idx] * 1000
+        sr = SAMPLE_RATES_V1[sr_idx]
+        spf = 1152
+        frame_len = (144 * br) // sr + pad
+    else:
+        mpeg_ver = 2.0 if ver_id == 2 else 2.5
+        br = BITRATES_V2_L3[br_idx] * 1000
+        sr = SAMPLE_RATES_V2[sr_idx] if ver_id == 2 else SAMPLE_RATES_V25[sr_idx]
+        spf = 576
+        frame_len = (72 * br) // sr + pad
+    if sr <= 0 or frame_len < 4:
+        return None
+    return mpeg_ver, br, sr, spf, frame_len
+
+
+def check_mp3_spotify_spec(path: Path) -> tuple[bool, str]:
+    data = path.read_bytes()
+    size = len(data)
+    pos = 0
+    if size >= 10 and data[:3] == b"ID3":
+        flags = data[5]
+        tag_size = (
+            ((data[6] & 0x7F) << 21)
+            | ((data[7] & 0x7F) << 14)
+            | ((data[8] & 0x7F) << 7)
+            | (data[9] & 0x7F)
+        )
+        pos = 10 + tag_size + (10 if (flags & 0x10) else 0)
+    end = size - 128 if size >= 128 and data[-128:-125] == b"TAG" else size
+
+    total_samples = 0
+    audio_bytes = 0
+    sample_rate = 0
+    mpeg_version = 0.0
+    first_frame_checked = False
+    i = pos
+
+    while i + 4 <= end:
+        hdr = _parse_mpeg_frame_header(data, i)
+        if hdr is None:
+            i += 1
+            continue
+        ver, _br, sr, spf, frame_len = hdr
+        if i + frame_len > end:
+            break
+        if not first_frame_checked:
+            if i + frame_len + 4 <= end and _parse_mpeg_frame_header(data, i + frame_len) is None:
+                i += 1
+                continue
+            first_frame_checked = True
+            frame_bytes = data[i : i + frame_len]
+            if b"Xing" in frame_bytes or b"Info" in frame_bytes:
+                i += frame_len
+                continue
+        if sample_rate == 0:
+            sample_rate = sr
+            mpeg_version = ver
+        total_samples += spf
+        audio_bytes += frame_len
+        i += frame_len
+
+    duration = (total_samples / sample_rate) if sample_rate > 0 else 0.0
+    avg_kbps = ((audio_bytes * 8.0) / (duration * 1000.0)) if duration > 0 else 0.0
+    ok = (
+        mpeg_version == 1.0
+        and sample_rate >= MIN_SPOTIFY_SAMPLE_RATE
+        and avg_kbps >= MIN_SPOTIFY_KBPS
+    )
+    msg = (
+        f"{path.name}: MPEG-{mpeg_version:g}, {sample_rate} Hz, "
+        f"{avg_kbps:.1f} kbps, {size} bytes, {duration:.2f}s"
+    )
+    return ok, msg
 
 
 def validate_rss_xml(
@@ -300,6 +398,26 @@ def main() -> int:
                     all_passed.append(f"Cover art dimensions valid: {j_msg}")
                 else:
                     all_errors.append(f"Cover art invalid: {j_msg}")
+        for enc in info.get("enclosures", []):
+            audio_name = urllib.parse.unquote(Path(urllib.parse.urlparse(enc["url"]).path).name)
+            audio_path = site_dir / "audio" / audio_name
+            if not audio_path.exists():
+                all_errors.append(f"Local audio file missing: {audio_path}")
+                continue
+            local_bytes = audio_path.stat().st_size
+            if local_bytes == enc["length"]:
+                all_passed.append(f"Local audio byte length match: {audio_name} ({local_bytes} bytes)")
+            else:
+                all_errors.append(
+                    f"Local audio byte length mismatch for {audio_name}: file={local_bytes} vs feed={enc['length']}"
+                )
+            m_ok, m_msg = check_mp3_spotify_spec(audio_path)
+            if m_ok:
+                all_passed.append(f"Spotify/Apple MP3 spec valid: {m_msg}")
+            else:
+                all_errors.append(
+                    f"Spotify/Apple MP3 spec FAILED (requires MPEG-1, >=44100 Hz, >=96 kbps): {m_msg}"
+                )
 
     if args.live:
         print(f"=== Live HTTPS & byte-range validation: {args.live} ===")
