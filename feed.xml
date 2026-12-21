@@ -7,8 +7,8 @@
     <copyright>© 2026 Frontier Signal</copyright>
     <description>Welcome to Frontier Signal—your Monday, Wednesday, and Friday deep dive into artificial intelligence across technology, medicine, biology, and physics. Hosted by Elena and Marcus, every 30-60-minute episode unpacks the most consequential breakthroughs through a first-principles, moonshot lens—without the hype. Every study, model release, clinical trial, and hardware claim is fact-checked against primary sources including Nature, Science, Cell, Physical Review Letters, arXiv, bioRxiv, and official lab releases, clearly distinguishing peer-reviewed results from preprints and open bottlenecks.</description>
     <atom:link href="https://tsabin10.github.io/frontier-signal-podcast/feed.xml" rel="self" type="application/rss+xml"/>
-    <pubDate>Sun, 20 Dec 2026 07:55:00 -0800</pubDate>
-    <lastBuildDate>Mon, 21 Dec 2026 09:00:36 +0000</lastBuildDate>
+    <pubDate>Mon, 21 Dec 2026 01:15:00 -0800</pubDate>
+    <lastBuildDate>Mon, 21 Dec 2026 10:01:27 +0000</lastBuildDate>
     <generator>Frontier Signal Drive-to-RSS Publisher</generator>
     <itunes:type>episodic</itunes:type>
     <itunes:author>Elena &amp; Marcus</itunes:author>
@@ -28,6 +28,44 @@
     <itunes:category text="Science">
       <itunes:category text="Natural Sciences"/>
     </itunes:category>
+    <item>
+      <title>Local Superintelligence, Hidden Proteomes, and Quantum Fiber (Dec 21, 2026)</title>
+      <itunes:title>Local Superintelligence, Hidden Proteomes, and Quantum Fiber (Dec 21, 2026)</itunes:title>
+      <link>https://tsabin10.github.io/frontier-signal-podcast/#episode-3</link>
+      <guid isPermaLink="false">frontier-signal:episode:3:2026-12-21</guid>
+      <pubDate>Mon, 21 Dec 2026 01:15:00 -0800</pubDate>
+      <description>Today on Frontier Signal (38m 24s), kicking off our Monday/Wednesday/Friday schedule: Meta releases Muse Glimmer 1.5—a 29.6B dense multimodal open-weight model with 1M context hitting 258.6 tok/s on a single RTX 5090 via Quantization-Aware Distillation and DFlash-2; Prime Intellect launches INTELLECT-4, a 284B/13B-active MIT-licensed native Recursive Language Model trained across 456 B200 GPUs and 60,000+ microVMs with an 8.6-point harness ablation swing; Max Planck and Harvard/HHMI unveil AlphaNovo (bioRxiv preprint), recovering 8.6x more non-tryptic peptides and predicting 87 post-translational modifications at up to 1,063 spectra/sec; ARUP Laboratories updates EventHorizon (bioRxiv preprint), a clinical flow cytometry foundation model trained on 50B+ cells across 100,937 specimens detecting AML t(15;17) at 0.991 AUROC; back-to-back peer-reviewed PRX Quantum studies from Duke/UMD and Saarland University demonstrate entanglement-preserving polarization-to-time-bin conversion for trapped-ion quantum fiber networks; plus our 5-story rapid-fire roundup covering Google Gemini Helium, Oak Ridge's Lux supercomputer, the UK £34.5M Mission One drug discovery push, UCSC/Intel's Loihi 2 MatMul-free LLM fact-check, and Oxford's 'polyqubit' trapped-ion gates.
+
+Chapters:
+00:00 — Intro &amp; Meta Muse Glimmer 1.5 (1M Context on Consumer GPUs)
+05:33 — Prime Intellect INTELLECT-4 (284B MoE Recursive Language Model)
+10:28 — AlphaNovo: Revealing the Hidden Proteome (bioRxiv Preprint)
+15:55 — EventHorizon: 50B-Cell Clinical Flow Cytometry Foundation Model (bioRxiv Preprint)
+21:01 — PRX Quantum: Trapped-Ion Polarization-to-Time-Bin Fiber Networks (Peer-Reviewed)
+25:49 — Rapid-Fire Part 1: Google Gemini Helium, ORNL Lux Supercomputer &amp; UK Mission One
+30:14 — Rapid-Fire Part 2: UCSC/Intel Loihi 2 Fact-Check &amp; Oxford 'Polyqubits'
+34:24 — Closing Synthesis: The End-to-End Co-Design Era &amp; 2027 Bottlenecks</description>
+      <content:encoded><![CDATA[<p>Today on Frontier Signal (38m 24s), kicking off our Monday/Wednesday/Friday schedule: Meta releases Muse Glimmer 1.5—a 29.6B dense multimodal open-weight model with 1M context hitting 258.6 tok/s on a single RTX 5090 via Quantization-Aware Distillation and DFlash-2; Prime Intellect launches INTELLECT-4, a 284B/13B-active MIT-licensed native Recursive Language Model trained across 456 B200 GPUs and 60,000+ microVMs with an 8.6-point harness ablation swing; Max Planck and Harvard/HHMI unveil AlphaNovo (bioRxiv preprint), recovering 8.6x more non-tryptic peptides and predicting 87 post-translational modifications at up to 1,063 spectra/sec; ARUP Laboratories updates EventHorizon (bioRxiv preprint), a clinical flow cytometry foundation model trained on 50B+ cells across 100,937 specimens detecting AML t(15;17) at 0.991 AUROC; back-to-back peer-reviewed PRX Quantum studies from Duke/UMD and Saarland University demonstrate entanglement-preserving polarization-to-time-bin conversion for trapped-ion quantum fiber networks; plus our 5-story rapid-fire roundup covering Google Gemini Helium, Oak Ridge&#x27;s Lux supercomputer, the UK £34.5M Mission One drug discovery push, UCSC/Intel&#x27;s Loihi 2 MatMul-free LLM fact-check, and Oxford&#x27;s &#x27;polyqubit&#x27; trapped-ion gates.</p>
+<p>Chapters:<br/>00:00 — Intro &amp; Meta Muse Glimmer 1.5 (1M Context on Consumer GPUs)<br/>05:33 — Prime Intellect INTELLECT-4 (284B MoE Recursive Language Model)<br/>10:28 — AlphaNovo: Revealing the Hidden Proteome (bioRxiv Preprint)<br/>15:55 — EventHorizon: 50B-Cell Clinical Flow Cytometry Foundation Model (bioRxiv Preprint)<br/>21:01 — PRX Quantum: Trapped-Ion Polarization-to-Time-Bin Fiber Networks (Peer-Reviewed)<br/>25:49 — Rapid-Fire Part 1: Google Gemini Helium, ORNL Lux Supercomputer &amp; UK Mission One<br/>30:14 — Rapid-Fire Part 2: UCSC/Intel Loihi 2 Fact-Check &amp; Oxford &#x27;Polyqubits&#x27;<br/>34:24 — Closing Synthesis: The End-to-End Co-Design Era &amp; 2027 Bottlenecks</p>]]></content:encoded>
+      <enclosure url="https://tsabin10.github.io/frontier-signal-podcast/audio/Frontier_Signal_2026-12-21.mp3" length="4608789" type="audio/mpeg"/>
+      <itunes:author>Elena &amp; Marcus</itunes:author>
+      <itunes:summary>Today on Frontier Signal (38m 24s), kicking off our Monday/Wednesday/Friday schedule: Meta releases Muse Glimmer 1.5—a 29.6B dense multimodal open-weight model with 1M context hitting 258.6 tok/s on a single RTX 5090 via Quantization-Aware Distillation and DFlash-2; Prime Intellect launches INTELLECT-4, a 284B/13B-active MIT-licensed native Recursive Language Model trained across 456 B200 GPUs and 60,000+ microVMs with an 8.6-point harness ablation swing; Max Planck and Harvard/HHMI unveil AlphaNovo (bioRxiv preprint), recovering 8.6x more non-tryptic peptides and predicting 87 post-translational modifications at up to 1,063 spectra/sec; ARUP Laboratories updates EventHorizon (bioRxiv preprint), a clinical flow cytometry foundation model trained on 50B+ cells across 100,937 specimens detecting AML t(15;17) at 0.991 AUROC; back-to-back peer-reviewed PRX Quantum studies from Duke/UMD and Saarland University demonstrate entanglement-preserving polarization-to-time-bin conversion for trapped-ion quantum fiber networks; plus our 5-story rapid-fire roundup covering Google Gemini Helium, Oak Ridge's Lux supercomputer, the UK £34.5M Mission One drug discovery push, UCSC/Intel's Loihi 2 MatMul-free LLM fact-check, and Oxford's 'polyqubit' trapped-ion gates.
+
+Chapters:
+00:00 — Intro &amp; Meta Muse Glimmer 1.5 (1M Context on Consumer GPUs)
+05:33 — Prime Intellect INTELLECT-4 (284B MoE Recursive Language Model)
+10:28 — AlphaNovo: Revealing the Hidden Proteome (bioRxiv Preprint)
+15:55 — EventHorizon: 50B-Cell Clinical Flow Cytometry Foundation Model (bioRxiv Preprint)
+21:01 — PRX Quantum: Trapped-Ion Polarization-to-Time-Bin Fiber Networks (Peer-Reviewed)
+25:49 — Rapid-Fire Part 1: Google Gemini Helium, ORNL Lux Supercomputer &amp; UK Mission One
+30:14 — Rapid-Fire Part 2: UCSC/Intel Loihi 2 Fact-Check &amp; Oxford 'Polyqubits'
+34:24 — Closing Synthesis: The End-to-End Co-Design Era &amp; 2027 Bottlenecks</itunes:summary>
+      <itunes:duration>2304</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:image href="https://tsabin10.github.io/frontier-signal-podcast/assets/Frontier_Signal_Thumbnail.jpg"/>
+      <itunes:episode>3</itunes:episode>
+    </item>
     <item>
       <title>The Slowdown Alarm, Virtual Tissues, and Light-Speed AI (Dec 20, 2026)</title>
       <itunes:title>The Slowdown Alarm, Virtual Tissues, and Light-Speed AI (Dec 20, 2026)</itunes:title>
