@@ -23,7 +23,7 @@ python3 validate_feed.py --live https://tsabin10.github.io/frontier-signal-podca
 ```
 
 ## YouTube Shorts Automation (`upload_shorts.py`)
-`sync_podcast.py` automatically invokes `upload_shorts.py` after each RSS sync pass (skip with `--skip-shorts`) so the daily 8:00 AM PT trigger publishes both the podcast feed and YouTube Shorts in one step.
+`sync_podcast.py` automatically invokes `upload_shorts.py` after each RSS sync pass (skip with `--skip-shorts`) so the Mon/Wed/Fri 1:00 AM PT trigger publishes both the podcast feed and YouTube Shorts in one step.
 
 Uploads and schedules new Shorts from each episode's `shorts_metadata.json` via the YouTube Data API v3 (`videos.insert`, `categoryId: "28"`, `privacyStatus: "private"`, `selfDeclaredMadeForKids: false`).
 
