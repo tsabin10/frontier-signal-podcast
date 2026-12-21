@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 .tmp/
 youtube_shorts_state.json
+spotify_prep_state.json

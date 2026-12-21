@@ -1,49 +1,45 @@
-# Frontier Signal Podcast Publisher
+# Frontier Signal Automation
 
-Automated Google Drive-to-RSS 2.0 publisher hosting **Frontier Signal** on GitHub Pages.
+Automated Mon/Wed/Fri 1:00 AM PT workflow for **Frontier Signal** (Spotify-hosted for full Partner Program & Memberships eligibility, plus automated YouTube Shorts publishing and Drive-based Spotify Upload Kits).
 
-## Live URLs
-- **RSS Feed**: `https://tsabin10.github.io/frontier-signal-podcast/feed.xml`
-- **Podcast Website**: `https://tsabin10.github.io/frontier-signal-podcast/`
+## Primary Workflow — Option 1 (`sync_frontier_signal.py`)
+Runs every **Monday, Wednesday, and Friday at 1:00 AM Pacific**:
+1. Scans the Google Drive **Frontier Signals** folder (`1EIrViVu_atkbLTiKD0zXQuBgzKyeDuLs`) for new or updated `Episode N — YYYY-MM-DD` folders.
+2. Inspects each episode MP3 and transcodes non-compliant files (`MPEG-2`, `22.05 kHz`, `16 kbps`) via `ffmpeg` (`libmp3lame`) to **MPEG-1 Layer III, 44.1 kHz, 128 kbps CBR mono** (`*_128k.mp3`).
+3. Uploads `Frontier_Signal_YYYY-MM-DD_128k.mp3` and a copy-paste `Spotify_Upload_Kit_EpNN_YYYY-MM-DD.txt` (Title, Details, Description + Chapters, Drive link, upload steps) directly into the episode's Drive folder.
+4. Automatically invokes `upload_shorts.py` to upload and schedule any new YouTube Shorts to **Frontier Signal** (`UCBh5DRfd-qMLxC2AOIwNyDw`).
 
-## Branch Architecture
-- `main`: publisher source code (`sync_podcast.py`, `validate_feed.py`, `README.md`).
-- `gh-pages`: published static site (`.nojekyll`, `feed.xml`, `index.html`, `published_state.json`, `assets/`, `audio/`), mounted locally at `.site/` via git worktree.
-
-## Usage
 ```bash
-# Sync new/updated assets and episodes from Google Drive and push to gh-pages
-python3 sync_podcast.py --json-summary
+# Run full Spotify prep + YouTube Shorts sync
+python3 sync_frontier_signal.py --json-summary
 
-# Validate local feed.xml and cover art dimensions
-python3 validate_feed.py --local .site/feed.xml
+# Preview pending Spotify prep + Shorts without uploading
+python3 sync_frontier_signal.py --dry-run --json-summary
 
-# Validate live HTTPS feed, HTTP 200 (no redirects), exact byte lengths, and HTTP 206 byte-range support
-python3 validate_feed.py --live https://tsabin10.github.io/frontier-signal-podcast/feed.xml
+# Limit to specific episode numbers (e.g. Episodes 2 and 3)
+python3 sync_frontier_signal.py --episodes 2,3 --json-summary
 ```
 
-## YouTube Shorts Automation (`upload_shorts.py`)
-`sync_podcast.py` automatically invokes `upload_shorts.py` after each RSS sync pass (skip with `--skip-shorts`) so the Mon/Wed/Fri 1:00 AM PT trigger publishes both the podcast feed and YouTube Shorts in one step.
+Duplicate tracking manifests (`spotify_prep_state.json` and `youtube_shorts_state.json`) are stored locally and gitignored.
 
+## YouTube Shorts Uploader (`upload_shorts.py`)
 Uploads and schedules new Shorts from each episode's `shorts_metadata.json` via the YouTube Data API v3 (`videos.insert`, `categoryId: "28"`, `privacyStatus: "private"`, `selfDeclaredMadeForKids: false`).
 
 - **Required env vars**: `YOUTUBE_OAUTH_CLIENT_ID`, `YOUTUBE_OAUTH_CLIENT_SECRET`, and `YOUTUBE_FRONTIER_SIGNAL_REFRESH_TOKEN` (dedicated to the **Frontier Signal** channel; `UCf3DUEotWjuUzgcZ9aHNb1Q` is explicitly blocked).
-- **Duplicate tracking**: Local manifest `youtube_shorts_state.json` (gitignored), saved atomically after each upload.
 - **Scheduling**: Uses `scheduled_publish_iso` (`09:00`, `13:00`, `17:00` `America/Los_Angeles`). If any slot is in the past, schedules the first clip 15 minutes from now and spaces remaining clips 4 hours apart.
 
 ```bash
-# Preview pending Shorts and computed publishAt times without uploading
 python3 upload_shorts.py --dry-run --json-summary
-
-# Upload & schedule all new Shorts (optionally restrict with --episodes 1,2)
-python3 upload_shorts.py --json-summary
-
-# Re-verify scheduled status via videos.list
 python3 upload_shorts.py --verify-only --json-summary
 ```
 
-## Audio Normalization
-Every audio file synced from Drive is inspected before publishing. Files that are already Spotify-compliant (`MPEG-1`, `>=44.1 kHz`, `>=96 kbps`, such as the show trailer) are published untouched. Non-compliant episodes (such as `MPEG-2`, `22.05 kHz`, `16 kbps`) are automatically transcoded with `ffmpeg` (`libmp3lame`) to **MPEG-1 Layer III, 44.1 kHz, 128 kbps CBR mono** using a versioned filename (`*_128k.mp3`) so Spotify re-fetches the updated audio while preserving the stable `<guid>`.
+## Optional Self-Hosted RSS Backup (`sync_podcast.py` + `validate_feed.py`)
+The GitHub Pages RSS 2.0 publisher remains available as a self-hosted backup feed (`https://tsabin10.github.io/frontier-signal-podcast/feed.xml`):
 
-## Scaling Note
-At ~37 MB per 40-minute episode encoded at 128 kbps, GitHub Pages comfortably holds ~25 episodes before approaching its 1 GB soft repository limit. To migrate audio hosting to Cloudflare R2 (or another CDN) later without changing the RSS feed URL, pass `--base-url` for audio URLs or update the enclosure host while keeping `feed.xml` on GitHub Pages.
+```bash
+python3 sync_podcast.py --skip-shorts --json-summary
+python3 validate_feed.py --local .site/feed.xml --live https://tsabin10.github.io/frontier-signal-podcast/feed.xml
+```
+
+### Audio Normalization & Scaling Note
+Both `sync_frontier_signal.py` and `sync_podcast.py` normalize non-compliant episodes to **MPEG-1 Layer III, 44.1 kHz, 128 kbps mono** (~35–37 MB per 40-minute episode). If you ever use the GitHub Pages RSS backup long-term, its ~1 GB soft repo limit holds ~25 episodes at 128 kbps before migrating audio hosting to Cloudflare R2 via `--base-url`.
