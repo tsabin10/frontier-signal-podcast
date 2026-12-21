@@ -264,6 +264,8 @@ def ensure_spotify_compliant_mp3(
                 f"{target_kbps}k",
                 "-id3v2_version",
                 "3",
+                "-f",
+                "mp3",
                 str(tmp_out),
             ]
         )
