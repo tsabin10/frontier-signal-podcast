@@ -5,9 +5,10 @@ Automated Mon/Wed/Fri 1:00 AM PT workflow for **Frontier Signal** (Spotify-hoste
 ## Primary Workflow — Option 1 (`sync_frontier_signal.py`)
 Runs every **Monday, Wednesday, and Friday at 1:00 AM Pacific**:
 1. Scans the Google Drive **Frontier Signals** folder (`1EIrViVu_atkbLTiKD0zXQuBgzKyeDuLs`) for new or updated `Episode N — YYYY-MM-DD` folders.
-2. Inspects each episode MP3 and transcodes non-compliant files (`MPEG-2`, `22.05 kHz`, `16 kbps`) via `ffmpeg` (`libmp3lame`) to **MPEG-1 Layer III, 44.1 kHz, 128 kbps CBR mono** (`*_128k.mp3`).
-3. Uploads `Frontier_Signal_YYYY-MM-DD_128k.mp3` and a copy-paste `Spotify_Upload_Kit_EpNN_YYYY-MM-DD.txt` (Title, Details, Description + Chapters, Drive link, upload steps) directly into the episode's Drive folder.
+2. Inspects each episode audio file (`.m4a`, `.mp3`, `.wav`, or `.aac`, skipping `*_archive*` files) and transcodes non-compliant audio via `ffmpeg` (`libmp3lame`) to **MPEG-1 Layer III, 44.1 kHz, 128 kbps CBR mono** (`*_128k.mp3`).
+3. Normalizes episode metadata (supporting both `title`/`description`/`duration_seconds` and `episode_title`/`summary`/`chapters`/`sources`/`audio_duration_seconds` schemas) and uploads `Frontier_Signal_YYYY-MM-DD_128k.mp3` plus a copy-paste `Spotify_Upload_Kit_EpNN_YYYY-MM-DD.txt` directly into the episode's Drive folder.
 4. Automatically invokes `upload_shorts.py` to upload and schedule any new YouTube Shorts to **Frontier Signal** (`UCBh5DRfd-qMLxC2AOIwNyDw`).
+5. Writes/updates a structured **`publishing_config.json`** in each episode Drive folder containing hosting URLs, episode metadata, audio details, Upload Kit link, and verified YouTube Shorts metadata.
 
 ```bash
 # Run full Spotify prep + YouTube Shorts sync

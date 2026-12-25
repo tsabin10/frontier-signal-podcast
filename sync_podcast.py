@@ -35,6 +35,9 @@ LAST_BUILD_DATE_RE = re.compile(
     r"<lastBuildDate>.*?</lastBuildDate>", re.DOTALL
 )
 PACIFIC_STD_TZ = timezone(timedelta(hours=-8))
+AUDIO_EXTENSIONS = (".m4a", ".mp3", ".wav", ".aac")
+TRANSCODED_MP3_RE = re.compile(r"_\d+k\.mp3$", re.IGNORECASE)
+ARCHIVE_AUDIO_RE = re.compile(r"_archive", re.IGNORECASE)
 
 BITRATES_V1_L3 = (0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 0)
 BITRATES_V2_L3 = (0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160, 0)
@@ -213,15 +216,151 @@ def compute_mp3_duration_seconds(path: Path) -> float:
     return float(inspect_mp3_spec(path)["duration_seconds"])
 
 
+def inspect_audio_spec(path: Path, filename_hint: str | None = None) -> dict[str, Any]:
+    """Inspect MP3 frames or probe non-MP3 containers (.m4a/.wav/.aac) via ffprobe."""
+    ext = Path(filename_hint).suffix.lower() if filename_hint else path.suffix.lower()
+    if ext == ".mp3":
+        spec = dict(inspect_mp3_spec(path))
+        spec["codec"] = "mp3"
+        return spec
+
+    res = run_cmd(
+        [
+            "ffprobe",
+            "-v",
+            "error",
+            "-show_format",
+            "-show_streams",
+            "-of",
+            "json",
+            str(path),
+        ]
+    )
+    info = json.loads(res.stdout or "{}")
+    streams = info.get("streams") or []
+    audio_stream = next(
+        (s for s in streams if isinstance(s, dict) and s.get("codec_type") == "audio"),
+        streams[0] if streams and isinstance(streams[0], dict) else {},
+    )
+    fmt = info.get("format") if isinstance(info.get("format"), dict) else {}
+    raw_br = audio_stream.get("bit_rate") or fmt.get("bit_rate") or 0
+    raw_dur = fmt.get("duration") or audio_stream.get("duration") or 0.0
+    try:
+        sample_rate = int(audio_stream.get("sample_rate") or 0)
+    except (TypeError, ValueError):
+        sample_rate = 0
+    try:
+        avg_kbps = round(float(raw_br) / 1000.0, 1)
+    except (TypeError, ValueError):
+        avg_kbps = 0.0
+    try:
+        duration_seconds = round(float(raw_dur), 2)
+    except (TypeError, ValueError):
+        duration_seconds = 0.0
+    return {
+        "codec": str(audio_stream.get("codec_name") or ext.lstrip(".") or "unknown"),
+        "mpeg_version": 0.0,
+        "sample_rate": sample_rate,
+        "avg_kbps": avg_kbps,
+        "duration_seconds": duration_seconds,
+        "frame_count": 0,
+        "spotify_compliant": False,  # Always standardize non-MP3 to MPEG-1 44.1kHz 128k mono MP3
+    }
+
+
+def normalize_episode_metadata(
+    ep_meta: dict[str, Any],
+    fallback_ep_num: int,
+    fallback_date: str,
+) -> dict[str, Any]:
+    """Normalize episode metadata across legacy and v2 generator schemas."""
+    raw_ep_num = ep_meta.get("episode_number")
+    try:
+        episode_number = int(raw_ep_num) if raw_ep_num is not None else fallback_ep_num
+    except (TypeError, ValueError):
+        episode_number = fallback_ep_num
+
+    raw_season = ep_meta.get("season_number")
+    try:
+        season_number: int | None = int(raw_season) if raw_season is not None else None
+    except (TypeError, ValueError):
+        season_number = None
+
+    date_val = str(
+        ep_meta.get("date") or ep_meta.get("publication_date") or fallback_date
+    ).strip()
+
+    title = str(
+        ep_meta.get("title")
+        or ep_meta.get("episode_title")
+        or f"Episode {episode_number} ({date_val})"
+    ).strip()
+
+    description = str(ep_meta.get("description") or "").strip()
+    if not description:
+        summary = str(ep_meta.get("summary") or "").strip()
+        desc = summary
+        chapters = ep_meta.get("chapters")
+        if isinstance(chapters, list) and chapters:
+            chap_lines = [
+                f"{str(c['start']).strip()} — {str(c['title']).strip()}"
+                for c in chapters
+                if isinstance(c, dict) and c.get("start") and c.get("title")
+            ]
+            if chap_lines:
+                chap_block = "Chapters:\n" + "\n".join(chap_lines)
+                desc = f"{desc}\n\n{chap_block}" if desc else chap_block
+        sources = ep_meta.get("sources")
+        if isinstance(sources, list) and sources:
+            src_lines = [
+                f"- {str(s['title']).strip()}: {str(s['url']).strip()}"
+                for s in sources
+                if isinstance(s, dict) and s.get("title") and s.get("url")
+            ]
+            if src_lines:
+                sources_block = "\n\nSources:\n" + "\n".join(src_lines)
+                if len(desc) + len(sources_block) <= 3900:
+                    desc = desc + sources_block
+        description = desc
+
+    raw_duration = (
+        ep_meta.get("duration_seconds")
+        if ep_meta.get("duration_seconds") is not None
+        else ep_meta.get("audio_duration_seconds")
+    )
+
+    audio_filename_raw = ep_meta.get("audio_filename")
+    audio_filename = str(audio_filename_raw).strip() if audio_filename_raw else None
+
+    pub_date_raw = ep_meta.get("pub_date_rfc2822")
+    pub_date_rfc2822 = str(pub_date_raw).strip() if pub_date_raw else None
+
+    episode_type = str(ep_meta.get("episode_type") or "full").strip().lower()
+    explicit = bool(ep_meta.get("explicit", False))
+
+    return {
+        "episode_number": episode_number,
+        "season_number": season_number,
+        "date": date_val,
+        "title": title,
+        "description": description,
+        "duration_seconds": raw_duration,
+        "audio_filename": audio_filename,
+        "pub_date_rfc2822": pub_date_rfc2822,
+        "episode_type": episode_type,
+        "explicit": explicit,
+    }
+
+
 def ensure_spotify_compliant_mp3(
     raw_path: Path,
     audio_dir: Path,
     source_filename: str,
     target_kbps: int = TARGET_MP3_KBPS,
 ) -> tuple[str, bool, dict[str, Any]]:
-    """Ensure MP3 is MPEG-1, >=44.1 kHz, >=96 kbps; transcode with ffmpeg if needed."""
+    """Ensure audio is MPEG-1 MP3, >=44.1 kHz, >=96 kbps; transcode with ffmpeg if needed."""
     audio_dir.mkdir(parents=True, exist_ok=True)
-    in_spec = inspect_mp3_spec(raw_path)
+    in_spec = inspect_audio_spec(raw_path, filename_hint=source_filename)
     if in_spec["spotify_compliant"]:
         dest = audio_dir / source_filename
         if raw_path.resolve() != dest.resolve():
@@ -235,8 +374,13 @@ def ensure_spotify_compliant_mp3(
     published_filename = f"{Path(source_filename).stem}_{target_kbps}k.mp3"
     dest = audio_dir / published_filename
     tmp_out = audio_dir / f".{published_filename}.tmp"
+    src_desc = (
+        f"MPEG-{in_spec['mpeg_version']:g}"
+        if in_spec.get("codec") == "mp3" and in_spec.get("mpeg_version", 0.0) > 0
+        else str(in_spec.get("codec") or "unknown")
+    )
     log(
-        f"  Transcoding {source_filename} (MPEG-{in_spec['mpeg_version']:g}, "
+        f"  Transcoding {source_filename} ({src_desc}, "
         f"{in_spec['sample_rate']} Hz, {in_spec['avg_kbps']} kbps) -> "
         f"{published_filename} (MPEG-1, 44100 Hz, {target_kbps}k mono)..."
     )
@@ -359,26 +503,60 @@ def find_file_by_name(items: list[dict[str, Any]], name: str) -> dict[str, Any] 
     return None
 
 
-def find_episode_mp3(
+def find_episode_audio(
     items: list[dict[str, Any]], preferred_name: str | None, date_str: str
 ) -> dict[str, Any] | None:
+    def _is_candidate_file(item: dict[str, Any]) -> bool:
+        return item.get("mimeType") != "application/vnd.google-apps.folder"
+
+    def _is_archive(item: dict[str, Any]) -> bool:
+        return bool(ARCHIVE_AUDIO_RE.search(item.get("name", "")))
+
+    # 1. Exact/case-insensitive match on preferred filename (unless archived)
     if preferred_name:
         match = find_file_by_name(items, preferred_name)
-        if match:
+        if match and not _is_archive(match):
             return match
-    fallback_name = f"Frontier_Signal_{date_str}.mp3"
-    match = find_file_by_name(items, fallback_name)
-    if match:
-        return match
-    mp3s = [
+
+    # 2. Conventional source filenames (.m4a preferred over .mp3)
+    for fallback_name in (
+        f"Frontier_Signal_{date_str}.m4a",
+        f"Frontier_Signal_{date_str}.mp3",
+    ):
+        match = find_file_by_name(items, fallback_name)
+        if match and not _is_archive(match):
+            return match
+
+    # 3. Single non-archived, non-transcoded audio file
+    raw_candidates = [
         item
         for item in items
-        if item.get("mimeType") != "application/vnd.google-apps.folder"
-        and item.get("name", "").lower().endswith(".mp3")
+        if _is_candidate_file(item)
+        and Path(item.get("name", "")).suffix.lower() in AUDIO_EXTENSIONS
+        and not _is_archive(item)
+        and not TRANSCODED_MP3_RE.search(item.get("name", ""))
     ]
-    if len(mp3s) == 1:
-        return mp3s[0]
+    if len(raw_candidates) == 1:
+        return raw_candidates[0]
+
+    # 4. Fallback to already-transcoded MP3 (e.g. Ep 3 where original was archived)
+    fallback_128k = find_file_by_name(items, f"Frontier_Signal_{date_str}_128k.mp3")
+    if fallback_128k and not _is_archive(fallback_128k):
+        return fallback_128k
+    transcoded_candidates = [
+        item
+        for item in items
+        if _is_candidate_file(item)
+        and TRANSCODED_MP3_RE.search(item.get("name", ""))
+        and not _is_archive(item)
+    ]
+    if len(transcoded_candidates) == 1:
+        return transcoded_candidates[0]
+
     return None
+
+
+find_episode_mp3 = find_episode_audio
 
 
 def resolve_duration(
@@ -1046,10 +1224,10 @@ def main() -> int:
         else:
             ep_meta = prev_ep["metadata"]
 
-        source_audio_filename = str(ep_meta.get("audio_filename") or f"Frontier_Signal_{date_str}.mp3")
-        audio_file = find_episode_mp3(ep_items, ep_meta.get("audio_filename"), date_str)
+        norm_meta = normalize_episode_metadata(ep_meta, ep_num, date_str)
+        audio_file = find_episode_audio(ep_items, norm_meta["audio_filename"], date_str)
         if audio_file is None:
-            log(f"WARNING: Skipping {folder['name']} (MP3 file not found yet)")
+            log(f"WARNING: Skipping {folder['name']} (audio file not found yet)")
             continue
         source_audio_filename = str(audio_file["name"])
 
@@ -1080,7 +1258,7 @@ def main() -> int:
                 log(f"[dry-run] Would download/normalize {source_audio_filename} for {folder['name']}")
                 audio_filename = prev_published_filename
                 audio_bytes = int(audio_file.get("size") or prev_ep.get("audio_bytes") or 0)
-                duration_sec = int(ep_meta.get("duration_seconds") or prev_ep.get("duration_seconds") or 0)
+                duration_sec = int(norm_meta["duration_seconds"] or prev_ep.get("duration_seconds") or 0)
             else:
                 log(f"Downloading {source_audio_filename} for {folder['name']}...")
                 raw_tmp = audio_dir / f".raw_{source_audio_filename}.tmp"
@@ -1099,7 +1277,7 @@ def main() -> int:
                 audio_bytes = audio_local.stat().st_size
                 duration_sec = resolve_duration(
                     audio_local,
-                    ep_meta.get("duration_seconds"),
+                    norm_meta["duration_seconds"],
                     audio_filename,
                     measured_override=float(audio_spec["duration_seconds"]),
                 )
@@ -1109,20 +1287,15 @@ def main() -> int:
             audio_local = audio_dir / audio_filename
             audio_bytes = audio_local.stat().st_size
             duration_sec = int(prev_ep.get("duration_seconds") or 0) or resolve_duration(
-                audio_local, ep_meta.get("duration_seconds"), audio_filename
+                audio_local, norm_meta["duration_seconds"], audio_filename
             )
 
-        meta_ep_num = ep_meta.get("episode_number")
-        try:
-            resolved_ep_num = int(meta_ep_num) if meta_ep_num is not None else ep_num
-        except (TypeError, ValueError):
-            resolved_ep_num = ep_num
-
+        resolved_ep_num = int(norm_meta["episode_number"])
         guid = str(prev_ep.get("guid") or f"frontier-signal:episode:{resolved_ep_num}:{date_str}")
-        pub_rfc, pub_dt = normalize_rfc2822(ep_meta.get("pub_date_rfc2822"), date_str)
-        ep_type = str(ep_meta.get("episode_type") or "full").lower()
-        ep_title = str(ep_meta.get("title") or f"Episode {resolved_ep_num} ({date_str})")
-        ep_desc = str(ep_meta.get("description") or "")
+        pub_rfc, pub_dt = normalize_rfc2822(norm_meta["pub_date_rfc2822"], date_str)
+        ep_type = str(norm_meta["episode_type"] or "full").lower()
+        ep_title = str(norm_meta["title"])
+        ep_desc = str(norm_meta["description"])
         ep_explicit = bool(ep_meta.get("explicit", show_meta.get("explicit", False)))
 
         if is_new_ep:

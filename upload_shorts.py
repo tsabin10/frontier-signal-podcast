@@ -263,14 +263,20 @@ def discover_pending_clips(
             continue
 
         resolved_ep_num = int(shorts_meta.get("episode_number") or ep_num)
-        resolved_date = str(shorts_meta.get("date") or date_str)
+        resolved_date = str(
+            shorts_meta.get("date") or shorts_meta.get("episode_date") or date_str
+        )
         sorted_shorts = sorted(
             enumerate(raw_shorts, start=1),
-            key=lambda pair: int(pair[1].get("slot") or pair[0]),
+            key=lambda pair: int(
+                pair[1].get("slot") or pair[1].get("short_number") or pair[0]
+            ),
         )
 
         for fallback_slot, short in sorted_shorts:
-            filename = str(short.get("video_filename") or "").strip()
+            filename = str(
+                short.get("video_filename") or short.get("filename") or ""
+            ).strip()
             if not filename:
                 log(f"WARNING: Skipping clip without video_filename in {folder['name']}")
                 continue
@@ -285,7 +291,13 @@ def discover_pending_clips(
                 skipped_already_uploaded.append(filename)
                 continue
 
-            slot = int(short.get("slot") or fallback_slot)
+            slot = int(short.get("slot") or short.get("short_number") or fallback_slot)
+            requested_publish_iso = (
+                short.get("scheduled_publish_iso")
+                or short.get("publish_at_iso")
+                or short.get("scheduled_publish_time")
+            )
+            youtube_tags = short.get("youtube_tags") or short.get("tags") or []
             pending.append(
                 {
                     "episode_number": resolved_ep_num,
@@ -296,10 +308,10 @@ def discover_pending_clips(
                     "video_filename": filename,
                     "drive_file_id": drive_file_id,
                     "file_size_bytes": int(mp4_file.get("size") or 0),
-                    "requested_publish_iso": short.get("scheduled_publish_iso"),
+                    "requested_publish_iso": requested_publish_iso,
                     "youtube_title": str(short.get("youtube_title") or ""),
                     "youtube_description": str(short.get("youtube_description") or ""),
-                    "youtube_tags": short.get("youtube_tags") or [],
+                    "youtube_tags": youtube_tags,
                     "category_id": str(short.get("category_id") or "28"),
                     "made_for_kids": bool(short.get("made_for_kids", False)),
                 }
