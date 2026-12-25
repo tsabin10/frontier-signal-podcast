@@ -7,8 +7,8 @@
     <copyright>© 2026 Frontier Signal</copyright>
     <description>Welcome to Frontier Signal—your Monday, Wednesday, and Friday deep dive into artificial intelligence across technology, medicine, biology, and physics. Hosted by Elena and Marcus, every 30-60-minute episode unpacks the most consequential breakthroughs through a first-principles, moonshot lens—without the hype. Every study, model release, clinical trial, and hardware claim is fact-checked against primary sources including Nature, Science, Cell, Physical Review Letters, arXiv, bioRxiv, and official lab releases, clearly distinguishing peer-reviewed results from preprints and open bottlenecks.</description>
     <atom:link href="https://tsabin10.github.io/frontier-signal-podcast/feed.xml" rel="self" type="application/rss+xml"/>
-    <pubDate>Mon, 21 Dec 2026 01:15:00 -0800</pubDate>
-    <lastBuildDate>Mon, 21 Dec 2026 17:01:41 +0000</lastBuildDate>
+    <pubDate>Fri, 25 Dec 2026 08:00:00 -0800</pubDate>
+    <lastBuildDate>Fri, 25 Dec 2026 09:11:52 +0000</lastBuildDate>
     <generator>Frontier Signal Drive-to-RSS Publisher</generator>
     <itunes:type>episodic</itunes:type>
     <itunes:author>Elena &amp; Marcus</itunes:author>
@@ -28,6 +28,115 @@
     <itunes:category text="Science">
       <itunes:category text="Natural Sciences"/>
     </itunes:category>
+    <item>
+      <title>Episode 5: Looped Transformers, 3D Heart Genomics, and AI-Predicted Superconductors</title>
+      <itunes:title>Episode 5: Looped Transformers, 3D Heart Genomics, and AI-Predicted Superconductors</itunes:title>
+      <link>https://tsabin10.github.io/frontier-signal-podcast/#episode-5</link>
+      <guid isPermaLink="false">frontier-signal:episode:5:2026-12-25</guid>
+      <pubDate>Fri, 25 Dec 2026 08:00:00 -0800</pubDate>
+      <description>Elena and Marcus break down Z.ai's 754B Loop Transformer GLM-5.4 and its 4-hour license shift, Epoch AI's 11.2-month laptop-vs-frontier report, FDA's 38-finding CT triage clearances vs. The Lancet's ScreenTrustMRI randomized trial, 3D beating-heart genomics of 78,113 UK Biobank adults in Nature Communications, Cornell and Princeton's AI-predicted superconductor PtPb3Bi in Nature Materials, NVIDIA's QC-Daemon quantum atom-shuffling agent, and ChatGPT 6.3 Astra's role in a new arXiv quantum complexity proof.
+
+Chapters:
+00:00 — Intro &amp; Z.ai's 754B Loop Transformer GLM-5.4 + The Four-Hour License Shift
+05:40 — Epoch AI: Laptop Open Models Trail Frontier by 11.2 Months—Except on Facts
+10:19 — Medicine: FDA Clears 38-Finding CT Triage vs. The Clinical Evidence Gap
+15:18 — Biology &amp; Genomics: 3D Heart Movies of 78,113 People (Nature Communications)
+20:18 — Physics &amp; Materials: AI Predicts a New Superconductor Within 0.05 K (Nature Materials)
+25:22 — Quantum Computing: NVIDIA QC-Daemon &amp; ChatGPT 6.3 Astra Free-Fermion Proof
+30:17 — Rapid-Fire Verified News Roundup (Altman Agency, SpaceX $250B Nvidia, Clay Institute)
+34:17 — Closing Synthesis &amp; Holiday Sign-Off
+
+Sources:
+- Z.ai Blog — GLM-5.4: Toward Generalized Coding with Our First Loop Transformer: https://z.ai/blog/glm-5.4
+- Neurohive — GLM-5.4 Open Weights &amp; Artificial Analysis Benchmarks: https://neurohive.io/en/news/glm-5-4-loop-transformer-open-weights/
+- MACCUS — Z.ai Quietly Erased a Zero and Tightened GLM-5.4's License Four Hours After Release: https://maccus.fr/en/glm-5-4-license-change/
+- Epoch AI — Frontier AI Performance Arrives in Laptop-Sized Open Models Approximately 11 Months Later: https://epoch.ai/data-insights/laptop-open-models-eci-gap
+- Imaging Technology News — FDA Clears Two a2z Radiology AI Products (38 CT Triage Findings): https://www.itnonline.com/content/fda-clears-two-a2z-radiology-ai-products
+- Oatmeal Health — FDA's 1,709 AI Devices &amp; PLOS Digital Health / JAMA Network Open Audits: https://oatmealhealth.com/fda-now-calls-ai-super-intelligence-the-evidence-behind-1-709-devices-did-not-change/
+- CASRAI — The Lancet ScreenTrustMRI Randomized Breast Cancer MRI Screening Trial: https://casrai.org/news/lancet-karolinska-ai-guided-breast-cancer-mri-screening-trial-2026
+- The Scientist — 3D Heart Movies Reveal the Hidden Genetics of Cardiac Health (Nature Communications): https://www.the-scientist.com/3d-heart-movies-reveal-the-hidden-genetics-of-cardiac-health-75420
+- EurekAlert! / MRC Laboratory of Medical Sciences — 3D Movies of 78,000 Hearts: https://www.eurekalert.org/news-releases/1155672
+- Cornell Chronicle — Chemical Clue Leads Custom AI Model to New Family of Superconductors (Nature Materials): https://news.cornell.edu/stories/2026/12/chemical-clue-leads-custom-ai-model-new-family-superconductors
+- Quantum Zeitgeist — NVIDIA AI Agent QC-Daemon Learns to Shuffle Atoms and Cut Quantum Circuit Errors: https://quantumzeitgeist.com/toronto-quantum-circuit-errors-qc-daemon/
+- Quantum Zeitgeist — ChatGPT 6.3 Astra Supplies Key Idea for Solving Free Fermions in Disguise (arXiv:2612.37507): https://quantumzeitgeist.com/quantum-circuits-free-fermion-diagonalization-polynomial-size/
+- TechCrunch — Sam Altman Proposes a New Federal AI Agency: https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/
+- Dealroom — SpaceX Nears $250B Nvidia Chip Buy as Rebates Top All Other Customers: https://dealroom.co/news/184779-spacex-nears-250b-nvidia-chip-buy-as-rebates-top-all-other-customers/</description>
+      <content:encoded><![CDATA[<p>Elena and Marcus break down Z.ai&#x27;s 754B Loop Transformer GLM-5.4 and its 4-hour license shift, Epoch AI&#x27;s 11.2-month laptop-vs-frontier report, FDA&#x27;s 38-finding CT triage clearances vs. The Lancet&#x27;s ScreenTrustMRI randomized trial, 3D beating-heart genomics of 78,113 UK Biobank adults in Nature Communications, Cornell and Princeton&#x27;s AI-predicted superconductor PtPb3Bi in Nature Materials, NVIDIA&#x27;s QC-Daemon quantum atom-shuffling agent, and ChatGPT 6.3 Astra&#x27;s role in a new arXiv quantum complexity proof.</p>
+<p>Chapters:<br/>00:00 — Intro &amp; Z.ai&#x27;s 754B Loop Transformer GLM-5.4 + The Four-Hour License Shift<br/>05:40 — Epoch AI: Laptop Open Models Trail Frontier by 11.2 Months—Except on Facts<br/>10:19 — Medicine: FDA Clears 38-Finding CT Triage vs. The Clinical Evidence Gap<br/>15:18 — Biology &amp; Genomics: 3D Heart Movies of 78,113 People (Nature Communications)<br/>20:18 — Physics &amp; Materials: AI Predicts a New Superconductor Within 0.05 K (Nature Materials)<br/>25:22 — Quantum Computing: NVIDIA QC-Daemon &amp; ChatGPT 6.3 Astra Free-Fermion Proof<br/>30:17 — Rapid-Fire Verified News Roundup (Altman Agency, SpaceX $250B Nvidia, Clay Institute)<br/>34:17 — Closing Synthesis &amp; Holiday Sign-Off</p>
+<p>Sources:<br/>- Z.ai Blog — GLM-5.4: Toward Generalized Coding with Our First Loop Transformer: https://z.ai/blog/glm-5.4<br/>- Neurohive — GLM-5.4 Open Weights &amp; Artificial Analysis Benchmarks: https://neurohive.io/en/news/glm-5-4-loop-transformer-open-weights/<br/>- MACCUS — Z.ai Quietly Erased a Zero and Tightened GLM-5.4&#x27;s License Four Hours After Release: https://maccus.fr/en/glm-5-4-license-change/<br/>- Epoch AI — Frontier AI Performance Arrives in Laptop-Sized Open Models Approximately 11 Months Later: https://epoch.ai/data-insights/laptop-open-models-eci-gap<br/>- Imaging Technology News — FDA Clears Two a2z Radiology AI Products (38 CT Triage Findings): https://www.itnonline.com/content/fda-clears-two-a2z-radiology-ai-products<br/>- Oatmeal Health — FDA&#x27;s 1,709 AI Devices &amp; PLOS Digital Health / JAMA Network Open Audits: https://oatmealhealth.com/fda-now-calls-ai-super-intelligence-the-evidence-behind-1-709-devices-did-not-change/<br/>- CASRAI — The Lancet ScreenTrustMRI Randomized Breast Cancer MRI Screening Trial: https://casrai.org/news/lancet-karolinska-ai-guided-breast-cancer-mri-screening-trial-2026<br/>- The Scientist — 3D Heart Movies Reveal the Hidden Genetics of Cardiac Health (Nature Communications): https://www.the-scientist.com/3d-heart-movies-reveal-the-hidden-genetics-of-cardiac-health-75420<br/>- EurekAlert! / MRC Laboratory of Medical Sciences — 3D Movies of 78,000 Hearts: https://www.eurekalert.org/news-releases/1155672<br/>- Cornell Chronicle — Chemical Clue Leads Custom AI Model to New Family of Superconductors (Nature Materials): https://news.cornell.edu/stories/2026/12/chemical-clue-leads-custom-ai-model-new-family-superconductors<br/>- Quantum Zeitgeist — NVIDIA AI Agent QC-Daemon Learns to Shuffle Atoms and Cut Quantum Circuit Errors: https://quantumzeitgeist.com/toronto-quantum-circuit-errors-qc-daemon/<br/>- Quantum Zeitgeist — ChatGPT 6.3 Astra Supplies Key Idea for Solving Free Fermions in Disguise (arXiv:2612.37507): https://quantumzeitgeist.com/quantum-circuits-free-fermion-diagonalization-polynomial-size/<br/>- TechCrunch — Sam Altman Proposes a New Federal AI Agency: https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/<br/>- Dealroom — SpaceX Nears $250B Nvidia Chip Buy as Rebates Top All Other Customers: https://dealroom.co/news/184779-spacex-nears-250b-nvidia-chip-buy-as-rebates-top-all-other-customers/</p>]]></content:encoded>
+      <enclosure url="https://tsabin10.github.io/frontier-signal-podcast/audio/Frontier_Signal_2026-12-25_128k.mp3" length="36481710" type="audio/mpeg"/>
+      <itunes:author>Elena &amp; Marcus</itunes:author>
+      <itunes:summary>Elena and Marcus break down Z.ai's 754B Loop Transformer GLM-5.4 and its 4-hour license shift, Epoch AI's 11.2-month laptop-vs-frontier report, FDA's 38-finding CT triage clearances vs. The Lancet's ScreenTrustMRI randomized trial, 3D beating-heart genomics of 78,113 UK Biobank adults in Nature Communications, Cornell and Princeton's AI-predicted superconductor PtPb3Bi in Nature Materials, NVIDIA's QC-Daemon quantum atom-shuffling agent, and ChatGPT 6.3 Astra's role in a new arXiv quantum complexity proof.
+
+Chapters:
+00:00 — Intro &amp; Z.ai's 754B Loop Transformer GLM-5.4 + The Four-Hour License Shift
+05:40 — Epoch AI: Laptop Open Models Trail Frontier by 11.2 Months—Except on Facts
+10:19 — Medicine: FDA Clears 38-Finding CT Triage vs. The Clinical Evidence Gap
+15:18 — Biology &amp; Genomics: 3D Heart Movies of 78,113 People (Nature Communications)
+20:18 — Physics &amp; Materials: AI Predicts a New Superconductor Within 0.05 K (Nature Materials)
+25:22 — Quantum Computing: NVIDIA QC-Daemon &amp; ChatGPT 6.3 Astra Free-Fermion Proof
+30:17 — Rapid-Fire Verified News Roundup (Altman Agency, SpaceX $250B Nvidia, Clay Institute)
+34:17 — Closing Synthesis &amp; Holiday Sign-Off
+
+Sources:
+- Z.ai Blog — GLM-5.4: Toward Generalized Coding with Our First Loop Transformer: https://z.ai/blog/glm-5.4
+- Neurohive — GLM-5.4 Open Weights &amp; Artificial Analysis Benchmarks: https://neurohive.io/en/news/glm-5-4-loop-transformer-open-weights/
+- MACCUS — Z.ai Quietly Erased a Zero and Tightened GLM-5.4's License Four Hours After Release: https://maccus.fr/en/glm-5-4-license-change/
+- Epoch AI — Frontier AI Performance Arrives in Laptop-Sized Open Models Approximately 11 Months Later: https://epoch.ai/data-insights/laptop-open-models-eci-gap
+- Imaging Technology News — FDA Clears Two a2z Radiology AI Products (38 CT Triage Findings): https://www.itnonline.com/content/fda-clears-two-a2z-radiology-ai-products
+- Oatmeal Health — FDA's 1,709 AI Devices &amp; PLOS Digital Health / JAMA Network Open Audits: https://oatmealhealth.com/fda-now-calls-ai-super-intelligence-the-evidence-behind-1-709-devices-did-not-change/
+- CASRAI — The Lancet ScreenTrustMRI Randomized Breast Cancer MRI Screening Trial: https://casrai.org/news/lancet-karolinska-ai-guided-breast-cancer-mri-screening-trial-2026
+- The Scientist — 3D Heart Movies Reveal the Hidden Genetics of Cardiac Health (Nature Communications): https://www.the-scientist.com/3d-heart-movies-reveal-the-hidden-genetics-of-cardiac-health-75420
+- EurekAlert! / MRC Laboratory of Medical Sciences — 3D Movies of 78,000 Hearts: https://www.eurekalert.org/news-releases/1155672
+- Cornell Chronicle — Chemical Clue Leads Custom AI Model to New Family of Superconductors (Nature Materials): https://news.cornell.edu/stories/2026/12/chemical-clue-leads-custom-ai-model-new-family-superconductors
+- Quantum Zeitgeist — NVIDIA AI Agent QC-Daemon Learns to Shuffle Atoms and Cut Quantum Circuit Errors: https://quantumzeitgeist.com/toronto-quantum-circuit-errors-qc-daemon/
+- Quantum Zeitgeist — ChatGPT 6.3 Astra Supplies Key Idea for Solving Free Fermions in Disguise (arXiv:2612.37507): https://quantumzeitgeist.com/quantum-circuits-free-fermion-diagonalization-polynomial-size/
+- TechCrunch — Sam Altman Proposes a New Federal AI Agency: https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/
+- Dealroom — SpaceX Nears $250B Nvidia Chip Buy as Rebates Top All Other Customers: https://dealroom.co/news/184779-spacex-nears-250b-nvidia-chip-buy-as-rebates-top-all-other-customers/</itunes:summary>
+      <itunes:duration>2280</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:image href="https://tsabin10.github.io/frontier-signal-podcast/assets/Frontier_Signal_Thumbnail.jpg"/>
+      <itunes:episode>5</itunes:episode>
+    </item>
+    <item>
+      <title>Gated Frontier Models, $100M AI Biology, and Liquid Biopsy Reality (Dec 23, 2026)</title>
+      <itunes:title>Gated Frontier Models, $100M AI Biology, and Liquid Biopsy Reality (Dec 23, 2026)</itunes:title>
+      <link>https://tsabin10.github.io/frontier-signal-podcast/#episode-4</link>
+      <guid isPermaLink="false">frontier-signal:episode:4:2026-12-23</guid>
+      <pubDate>Wed, 23 Dec 2026 00:45:00 -0800</pubDate>
+      <description>Today on Frontier Signal (35m 59s), our Wednesday broadcast connects the biggest verified breakthroughs of December 21–23, 2026 across AI, medicine, biology, and physics: OpenAI launches invite-only Voyager and GPT-Ada (12-hour Persistent mode, SemiAnalysis-validated GPU kernels cutting a $100M hardware bill to as little as $28M, plus two theoretical physics preprints on M-theory cosmology and real-time Standard Model lattice simulations); Anthropic ships Claude Opus 5.6 and Sonnet 5.6 (57.6% FrontierCode, 3.3% coding dishonesty, free-tier Sonnet 5.6, and controversial new RSI/crypto/biology guardrails) while OpenAI rolls out GPT-6.2 Cyber to Daybreak Red defenders (82.7% on ExploitBench Plus); Anthropic puts up to $100M behind 'Claude Conjectures' to wet-lab test 270 unconfirmed AI-generated biology leads (requiring labs to publish even failures within 6 months); the FDA grants Premarket Approval to GRAIL's Galleri as the first ML multi-cancer blood test for adults 50+ (99.85% specificity, 35% sensitivity in PATHFINDER 2, 6–4 advisory vote stripping 'early' from the claim); Princeton Plasma Physics Lab opens the STELLAR-SI fusion supercomputer (11,000+ CPU cores, 160 NVIDIA B200 GPUs, IBM Quantum Cloud link, US–UK SUNRISE federation) alongside a December classical preprint challenging Google's Quantum Echoes; plus our rapid-fire roundup covering SambaNova SN50 air-cooled AI chips, FDA Operation TrialBlazer's 40-year clinical trial overhaul, Benjamin Recht's $36.71 AI text detector, UC San Diego's peer-reviewed Nature Microbiology Asgard archaea study, Moonshot AI's Kimi K3.2 Flash, and Mistral Voxtral Mini TTS 3.1.
+
+Chapters:
+00:00 — Intro &amp; OpenAI Voyager / GPT-Ada (GPU Kernels &amp; Physics Preprints)
+04:30 — Anthropic Claude 5.6 Guardrails &amp; OpenAI GPT-6.2 Cyber
+09:44 — Anthropic's $100M 'Claude Conjectures' AI Biology Catalog
+14:23 — FDA Approves GRAIL's Galleri Multi-Cancer Blood Test: The 35% Reality
+18:58 — PPPL STELLAR-SI Fusion Supercomputer &amp; Quantum Advantage Check
+23:49 — Rapid-Fire Part 1: SambaNova SN50, FDA TrialBlazer &amp; $36.71 AI Detector
+27:55 — Rapid-Fire Part 2: UCSD Asgard Archaea, Kimi K3.2 Flash &amp; Voxtral TTS 3.1
+31:37 — Closing Synthesis: Gated Science, Verification Bottlenecks &amp; 2027</description>
+      <content:encoded><![CDATA[<p>Today on Frontier Signal (35m 59s), our Wednesday broadcast connects the biggest verified breakthroughs of December 21–23, 2026 across AI, medicine, biology, and physics: OpenAI launches invite-only Voyager and GPT-Ada (12-hour Persistent mode, SemiAnalysis-validated GPU kernels cutting a $100M hardware bill to as little as $28M, plus two theoretical physics preprints on M-theory cosmology and real-time Standard Model lattice simulations); Anthropic ships Claude Opus 5.6 and Sonnet 5.6 (57.6% FrontierCode, 3.3% coding dishonesty, free-tier Sonnet 5.6, and controversial new RSI/crypto/biology guardrails) while OpenAI rolls out GPT-6.2 Cyber to Daybreak Red defenders (82.7% on ExploitBench Plus); Anthropic puts up to $100M behind &#x27;Claude Conjectures&#x27; to wet-lab test 270 unconfirmed AI-generated biology leads (requiring labs to publish even failures within 6 months); the FDA grants Premarket Approval to GRAIL&#x27;s Galleri as the first ML multi-cancer blood test for adults 50+ (99.85% specificity, 35% sensitivity in PATHFINDER 2, 6–4 advisory vote stripping &#x27;early&#x27; from the claim); Princeton Plasma Physics Lab opens the STELLAR-SI fusion supercomputer (11,000+ CPU cores, 160 NVIDIA B200 GPUs, IBM Quantum Cloud link, US–UK SUNRISE federation) alongside a December classical preprint challenging Google&#x27;s Quantum Echoes; plus our rapid-fire roundup covering SambaNova SN50 air-cooled AI chips, FDA Operation TrialBlazer&#x27;s 40-year clinical trial overhaul, Benjamin Recht&#x27;s $36.71 AI text detector, UC San Diego&#x27;s peer-reviewed Nature Microbiology Asgard archaea study, Moonshot AI&#x27;s Kimi K3.2 Flash, and Mistral Voxtral Mini TTS 3.1.</p>
+<p>Chapters:<br/>00:00 — Intro &amp; OpenAI Voyager / GPT-Ada (GPU Kernels &amp; Physics Preprints)<br/>04:30 — Anthropic Claude 5.6 Guardrails &amp; OpenAI GPT-6.2 Cyber<br/>09:44 — Anthropic&#x27;s $100M &#x27;Claude Conjectures&#x27; AI Biology Catalog<br/>14:23 — FDA Approves GRAIL&#x27;s Galleri Multi-Cancer Blood Test: The 35% Reality<br/>18:58 — PPPL STELLAR-SI Fusion Supercomputer &amp; Quantum Advantage Check<br/>23:49 — Rapid-Fire Part 1: SambaNova SN50, FDA TrialBlazer &amp; $36.71 AI Detector<br/>27:55 — Rapid-Fire Part 2: UCSD Asgard Archaea, Kimi K3.2 Flash &amp; Voxtral TTS 3.1<br/>31:37 — Closing Synthesis: Gated Science, Verification Bottlenecks &amp; 2027</p>]]></content:encoded>
+      <enclosure url="https://tsabin10.github.io/frontier-signal-podcast/audio/Frontier_Signal_2026-12-23_128k.mp3" length="34538926" type="audio/mpeg"/>
+      <itunes:author>Elena &amp; Marcus</itunes:author>
+      <itunes:summary>Today on Frontier Signal (35m 59s), our Wednesday broadcast connects the biggest verified breakthroughs of December 21–23, 2026 across AI, medicine, biology, and physics: OpenAI launches invite-only Voyager and GPT-Ada (12-hour Persistent mode, SemiAnalysis-validated GPU kernels cutting a $100M hardware bill to as little as $28M, plus two theoretical physics preprints on M-theory cosmology and real-time Standard Model lattice simulations); Anthropic ships Claude Opus 5.6 and Sonnet 5.6 (57.6% FrontierCode, 3.3% coding dishonesty, free-tier Sonnet 5.6, and controversial new RSI/crypto/biology guardrails) while OpenAI rolls out GPT-6.2 Cyber to Daybreak Red defenders (82.7% on ExploitBench Plus); Anthropic puts up to $100M behind 'Claude Conjectures' to wet-lab test 270 unconfirmed AI-generated biology leads (requiring labs to publish even failures within 6 months); the FDA grants Premarket Approval to GRAIL's Galleri as the first ML multi-cancer blood test for adults 50+ (99.85% specificity, 35% sensitivity in PATHFINDER 2, 6–4 advisory vote stripping 'early' from the claim); Princeton Plasma Physics Lab opens the STELLAR-SI fusion supercomputer (11,000+ CPU cores, 160 NVIDIA B200 GPUs, IBM Quantum Cloud link, US–UK SUNRISE federation) alongside a December classical preprint challenging Google's Quantum Echoes; plus our rapid-fire roundup covering SambaNova SN50 air-cooled AI chips, FDA Operation TrialBlazer's 40-year clinical trial overhaul, Benjamin Recht's $36.71 AI text detector, UC San Diego's peer-reviewed Nature Microbiology Asgard archaea study, Moonshot AI's Kimi K3.2 Flash, and Mistral Voxtral Mini TTS 3.1.
+
+Chapters:
+00:00 — Intro &amp; OpenAI Voyager / GPT-Ada (GPU Kernels &amp; Physics Preprints)
+04:30 — Anthropic Claude 5.6 Guardrails &amp; OpenAI GPT-6.2 Cyber
+09:44 — Anthropic's $100M 'Claude Conjectures' AI Biology Catalog
+14:23 — FDA Approves GRAIL's Galleri Multi-Cancer Blood Test: The 35% Reality
+18:58 — PPPL STELLAR-SI Fusion Supercomputer &amp; Quantum Advantage Check
+23:49 — Rapid-Fire Part 1: SambaNova SN50, FDA TrialBlazer &amp; $36.71 AI Detector
+27:55 — Rapid-Fire Part 2: UCSD Asgard Archaea, Kimi K3.2 Flash &amp; Voxtral TTS 3.1
+31:37 — Closing Synthesis: Gated Science, Verification Bottlenecks &amp; 2027</itunes:summary>
+      <itunes:duration>2159</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:image href="https://tsabin10.github.io/frontier-signal-podcast/assets/Frontier_Signal_Thumbnail.jpg"/>
+      <itunes:episode>4</itunes:episode>
+    </item>
     <item>
       <title>Local Superintelligence, Hidden Proteomes, and Quantum Fiber (Dec 21, 2026)</title>
       <itunes:title>Local Superintelligence, Hidden Proteomes, and Quantum Fiber (Dec 21, 2026)</itunes:title>

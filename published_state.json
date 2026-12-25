@@ -77,10 +77,11 @@
     "3:2026-12-21": {
       "audio_bytes": 36867265,
       "audio_filename": "Frontier_Signal_2026-12-21_128k.mp3",
-      "audio_id": "1HFslIfns8OopgvRi8MIg0E5hxkGmAngb",
-      "audio_modified": "2026-12-21T09:14:12.953Z",
+      "audio_id": "1l8j_WwcUWBmYvkdiXKtU3qhBdhK5ThbK",
+      "audio_modified": "2026-12-21T17:33:50.932Z",
       "audio_spec": {
         "avg_kbps": 128.0,
+        "codec": "mp3",
         "duration_seconds": 2304.16,
         "frame_count": 88206,
         "mpeg_version": 1.0,
@@ -94,7 +95,8 @@
       "folder_name": "Episode 3 — 2026-12-21",
       "guid": "frontier-signal:episode:3:2026-12-21",
       "metadata": {
-        "audio_filename": "Frontier_Signal_2026-12-21.mp3",
+        "audio_filename": "Frontier_Signal_2026-12-21.m4a",
+        "audio_mime_type": "audio/mp4",
         "date": "2026-12-21",
         "description": "Today on Frontier Signal (38m 24s), kicking off our Monday/Wednesday/Friday schedule: Meta releases Muse Glimmer 1.5—a 29.6B dense multimodal open-weight model with 1M context hitting 258.6 tok/s on a single RTX 5090 via Quantization-Aware Distillation and DFlash-2; Prime Intellect launches INTELLECT-4, a 284B/13B-active MIT-licensed native Recursive Language Model trained across 456 B200 GPUs and 60,000+ microVMs with an 8.6-point harness ablation swing; Max Planck and Harvard/HHMI unveil AlphaNovo (bioRxiv preprint), recovering 8.6x more non-tryptic peptides and predicting 87 post-translational modifications at up to 1,063 spectra/sec; ARUP Laboratories updates EventHorizon (bioRxiv preprint), a clinical flow cytometry foundation model trained on 50B+ cells across 100,937 specimens detecting AML t(15;17) at 0.991 AUROC; back-to-back peer-reviewed PRX Quantum studies from Duke/UMD and Saarland University demonstrate entanglement-preserving polarization-to-time-bin conversion for trapped-ion quantum fiber networks; plus our 5-story rapid-fire roundup covering Google Gemini Helium, Oak Ridge's Lux supercomputer, the UK £34.5M Mission One drug discovery push, UCSC/Intel's Loihi 2 MatMul-free LLM fact-check, and Oxford's 'polyqubit' trapped-ion gates.\n\nChapters:\n00:00 — Intro & Meta Muse Glimmer 1.5 (1M Context on Consumer GPUs)\n05:33 — Prime Intellect INTELLECT-4 (284B MoE Recursive Language Model)\n10:28 — AlphaNovo: Revealing the Hidden Proteome (bioRxiv Preprint)\n15:55 — EventHorizon: 50B-Cell Clinical Flow Cytometry Foundation Model (bioRxiv Preprint)\n21:01 — PRX Quantum: Trapped-Ion Polarization-to-Time-Bin Fiber Networks (Peer-Reviewed)\n25:49 — Rapid-Fire Part 1: Google Gemini Helium, ORNL Lux Supercomputer & UK Mission One\n30:14 — Rapid-Fire Part 2: UCSC/Intel Loihi 2 Fact-Check & Oxford 'Polyqubits'\n34:24 — Closing Synthesis: The End-to-End Co-Design Era & 2027 Bottlenecks",
         "duration_hms": "00:38:24",
@@ -105,9 +107,183 @@
         "pub_date_rfc2822": "Mon, 21 Dec 2026 01:15:00 -0800",
         "title": "Local Superintelligence, Hidden Proteomes, and Quantum Fiber (Dec 21, 2026)"
       },
-      "metadata_id": "1Ej_v0g_pXwy6viexiQnTEyJxR_7Q30hk",
-      "metadata_modified": "2026-12-21T09:13:58.258Z",
-      "source_audio_filename": "Frontier_Signal_2026-12-21.mp3",
+      "metadata_id": "16Lfe43Ad0Znw24EnmIhfGeU1v5jewrT5",
+      "metadata_modified": "2026-12-21T19:42:22.632Z",
+      "source_audio_filename": "Frontier_Signal_2026-12-21_128k.mp3",
+      "transcoded": false
+    },
+    "4:2026-12-23": {
+      "audio_bytes": 34538926,
+      "audio_filename": "Frontier_Signal_2026-12-23_128k.mp3",
+      "audio_id": "19PquZ83PazcQDWGUZ2pEmCcp0RfIVJla",
+      "audio_modified": "2026-12-23T08:31:54.309Z",
+      "audio_spec": {
+        "avg_kbps": 128.0,
+        "duration_seconds": 2158.63,
+        "frame_count": 82635,
+        "mpeg_version": 1.0,
+        "sample_rate": 44100,
+        "spotify_compliant": true
+      },
+      "date": "2026-12-23",
+      "duration_seconds": 2159,
+      "episode_number": 4,
+      "folder_id": "1cjMuukUF0uT_1Ec5g4BqiphLmBY4MuBh",
+      "folder_name": "Episode 4 — 2026-12-23",
+      "guid": "frontier-signal:episode:4:2026-12-23",
+      "metadata": {
+        "audio_filename": "Frontier_Signal_2026-12-23.m4a",
+        "audio_mime_type": "audio/mp4",
+        "date": "2026-12-23",
+        "description": "Today on Frontier Signal (35m 59s), our Wednesday broadcast connects the biggest verified breakthroughs of December 21–23, 2026 across AI, medicine, biology, and physics: OpenAI launches invite-only Voyager and GPT-Ada (12-hour Persistent mode, SemiAnalysis-validated GPU kernels cutting a $100M hardware bill to as little as $28M, plus two theoretical physics preprints on M-theory cosmology and real-time Standard Model lattice simulations); Anthropic ships Claude Opus 5.6 and Sonnet 5.6 (57.6% FrontierCode, 3.3% coding dishonesty, free-tier Sonnet 5.6, and controversial new RSI/crypto/biology guardrails) while OpenAI rolls out GPT-6.2 Cyber to Daybreak Red defenders (82.7% on ExploitBench Plus); Anthropic puts up to $100M behind 'Claude Conjectures' to wet-lab test 270 unconfirmed AI-generated biology leads (requiring labs to publish even failures within 6 months); the FDA grants Premarket Approval to GRAIL's Galleri as the first ML multi-cancer blood test for adults 50+ (99.85% specificity, 35% sensitivity in PATHFINDER 2, 6–4 advisory vote stripping 'early' from the claim); Princeton Plasma Physics Lab opens the STELLAR-SI fusion supercomputer (11,000+ CPU cores, 160 NVIDIA B200 GPUs, IBM Quantum Cloud link, US–UK SUNRISE federation) alongside a December classical preprint challenging Google's Quantum Echoes; plus our rapid-fire roundup covering SambaNova SN50 air-cooled AI chips, FDA Operation TrialBlazer's 40-year clinical trial overhaul, Benjamin Recht's $36.71 AI text detector, UC San Diego's peer-reviewed Nature Microbiology Asgard archaea study, Moonshot AI's Kimi K3.2 Flash, and Mistral Voxtral Mini TTS 3.1.\n\nChapters:\n00:00 — Intro & OpenAI Voyager / GPT-Ada (GPU Kernels & Physics Preprints)\n04:30 — Anthropic Claude 5.6 Guardrails & OpenAI GPT-6.2 Cyber\n09:44 — Anthropic's $100M 'Claude Conjectures' AI Biology Catalog\n14:23 — FDA Approves GRAIL's Galleri Multi-Cancer Blood Test: The 35% Reality\n18:58 — PPPL STELLAR-SI Fusion Supercomputer & Quantum Advantage Check\n23:49 — Rapid-Fire Part 1: SambaNova SN50, FDA TrialBlazer & $36.71 AI Detector\n27:55 — Rapid-Fire Part 2: UCSD Asgard Archaea, Kimi K3.2 Flash & Voxtral TTS 3.1\n31:37 — Closing Synthesis: Gated Science, Verification Bottlenecks & 2027",
+        "duration_hms": "00:35:59",
+        "duration_seconds": 2159,
+        "episode_number": 4,
+        "episode_type": "full",
+        "explicit": false,
+        "pub_date_rfc2822": "Wed, 23 Dec 2026 00:45:00 -0800",
+        "title": "Gated Frontier Models, $100M AI Biology, and Liquid Biopsy Reality (Dec 23, 2026)"
+      },
+      "metadata_id": "1DbjfXMMHN-gW7MuLmHdr0nGSmoFhHvVm",
+      "metadata_modified": "2026-12-23T08:29:43.524Z",
+      "source_audio_filename": "Frontier_Signal_2026-12-23.m4a",
+      "transcoded": true
+    },
+    "5:2026-12-25": {
+      "audio_bytes": 36481710,
+      "audio_filename": "Frontier_Signal_2026-12-25_128k.mp3",
+      "audio_id": "1YrVukhHa_vncrOJ_vjoqRPf-AYy-dMHA",
+      "audio_modified": "2026-12-25T08:20:15.064Z",
+      "audio_spec": {
+        "avg_kbps": 128.0,
+        "duration_seconds": 2280.07,
+        "frame_count": 87284,
+        "mpeg_version": 1.0,
+        "sample_rate": 44100,
+        "spotify_compliant": true
+      },
+      "date": "2026-12-25",
+      "duration_seconds": 2280,
+      "episode_number": 5,
+      "folder_id": "1ILt90jShI5gfavUNhNQ4Ilsxbx9iR2Ym",
+      "folder_name": "Episode 5 — 2026-12-25",
+      "guid": "frontier-signal:episode:5:2026-12-25",
+      "metadata": {
+        "audio_bitrate_kbps": 24,
+        "audio_duration_formatted": "38:00",
+        "audio_duration_seconds": 2280,
+        "audio_filename": "Frontier_Signal_2026-12-25.m4a",
+        "audio_mime_type": "audio/mp4",
+        "cadence": "Monday, Wednesday, Friday",
+        "chapters": [
+          {
+            "start": "00:00",
+            "title": "Intro & Z.ai's 754B Loop Transformer GLM-5.4 + The Four-Hour License Shift"
+          },
+          {
+            "start": "05:40",
+            "title": "Epoch AI: Laptop Open Models Trail Frontier by 11.2 Months—Except on Facts"
+          },
+          {
+            "start": "10:19",
+            "title": "Medicine: FDA Clears 38-Finding CT Triage vs. The Clinical Evidence Gap"
+          },
+          {
+            "start": "15:18",
+            "title": "Biology & Genomics: 3D Heart Movies of 78,113 People (Nature Communications)"
+          },
+          {
+            "start": "20:18",
+            "title": "Physics & Materials: AI Predicts a New Superconductor Within 0.05 K (Nature Materials)"
+          },
+          {
+            "start": "25:22",
+            "title": "Quantum Computing: NVIDIA QC-Daemon & ChatGPT 6.3 Astra Free-Fermion Proof"
+          },
+          {
+            "start": "30:17",
+            "title": "Rapid-Fire Verified News Roundup (Altman Agency, SpaceX $250B Nvidia, Clay Institute)"
+          },
+          {
+            "start": "34:17",
+            "title": "Closing Synthesis & Holiday Sign-Off"
+          }
+        ],
+        "episode_number": 5,
+        "episode_title": "Episode 5: Looped Transformers, 3D Heart Genomics, and AI-Predicted Superconductors",
+        "episode_type": "full",
+        "explicit": false,
+        "hosts": [
+          "Elena",
+          "Marcus"
+        ],
+        "pub_date_rfc2822": "Fri, 25 Dec 2026 08:00:00 -0800",
+        "publication_date": "2026-12-25",
+        "season_number": 1,
+        "show_title": "Frontier Signal",
+        "sources": [
+          {
+            "title": "Z.ai Blog — GLM-5.4: Toward Generalized Coding with Our First Loop Transformer",
+            "url": "https://z.ai/blog/glm-5.4"
+          },
+          {
+            "title": "Neurohive — GLM-5.4 Open Weights & Artificial Analysis Benchmarks",
+            "url": "https://neurohive.io/en/news/glm-5-4-loop-transformer-open-weights/"
+          },
+          {
+            "title": "MACCUS — Z.ai Quietly Erased a Zero and Tightened GLM-5.4's License Four Hours After Release",
+            "url": "https://maccus.fr/en/glm-5-4-license-change/"
+          },
+          {
+            "title": "Epoch AI — Frontier AI Performance Arrives in Laptop-Sized Open Models Approximately 11 Months Later",
+            "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
+          },
+          {
+            "title": "Imaging Technology News — FDA Clears Two a2z Radiology AI Products (38 CT Triage Findings)",
+            "url": "https://www.itnonline.com/content/fda-clears-two-a2z-radiology-ai-products"
+          },
+          {
+            "title": "Oatmeal Health — FDA's 1,709 AI Devices & PLOS Digital Health / JAMA Network Open Audits",
+            "url": "https://oatmealhealth.com/fda-now-calls-ai-super-intelligence-the-evidence-behind-1-709-devices-did-not-change/"
+          },
+          {
+            "title": "CASRAI — The Lancet ScreenTrustMRI Randomized Breast Cancer MRI Screening Trial",
+            "url": "https://casrai.org/news/lancet-karolinska-ai-guided-breast-cancer-mri-screening-trial-2026"
+          },
+          {
+            "title": "The Scientist — 3D Heart Movies Reveal the Hidden Genetics of Cardiac Health (Nature Communications)",
+            "url": "https://www.the-scientist.com/3d-heart-movies-reveal-the-hidden-genetics-of-cardiac-health-75420"
+          },
+          {
+            "title": "EurekAlert! / MRC Laboratory of Medical Sciences — 3D Movies of 78,000 Hearts",
+            "url": "https://www.eurekalert.org/news-releases/1155672"
+          },
+          {
+            "title": "Cornell Chronicle — Chemical Clue Leads Custom AI Model to New Family of Superconductors (Nature Materials)",
+            "url": "https://news.cornell.edu/stories/2026/12/chemical-clue-leads-custom-ai-model-new-family-superconductors"
+          },
+          {
+            "title": "Quantum Zeitgeist — NVIDIA AI Agent QC-Daemon Learns to Shuffle Atoms and Cut Quantum Circuit Errors",
+            "url": "https://quantumzeitgeist.com/toronto-quantum-circuit-errors-qc-daemon/"
+          },
+          {
+            "title": "Quantum Zeitgeist — ChatGPT 6.3 Astra Supplies Key Idea for Solving Free Fermions in Disguise (arXiv:2612.37507)",
+            "url": "https://quantumzeitgeist.com/quantum-circuits-free-fermion-diagonalization-polynomial-size/"
+          },
+          {
+            "title": "TechCrunch — Sam Altman Proposes a New Federal AI Agency",
+            "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/"
+          },
+          {
+            "title": "Dealroom — SpaceX Nears $250B Nvidia Chip Buy as Rebates Top All Other Customers",
+            "url": "https://dealroom.co/news/184779-spacex-nears-250b-nvidia-chip-buy-as-rebates-top-all-other-customers/"
+          }
+        ],
+        "summary": "Elena and Marcus break down Z.ai's 754B Loop Transformer GLM-5.4 and its 4-hour license shift, Epoch AI's 11.2-month laptop-vs-frontier report, FDA's 38-finding CT triage clearances vs. The Lancet's ScreenTrustMRI randomized trial, 3D beating-heart genomics of 78,113 UK Biobank adults in Nature Communications, Cornell and Princeton's AI-predicted superconductor PtPb3Bi in Nature Materials, NVIDIA's QC-Daemon quantum atom-shuffling agent, and ChatGPT 6.3 Astra's role in a new arXiv quantum complexity proof."
+      },
+      "metadata_id": "1PVlm9FQ4zX8fIafg6p3nS6cx-_vU5Rbo",
+      "metadata_modified": "2026-12-25T08:21:10.247Z",
+      "source_audio_filename": "Frontier_Signal_2026-12-25.m4a",
       "transcoded": true
     }
   },
